@@ -1,5 +1,6 @@
 """Servicios SSH/FTP/FTPS de práctica, sin cuentas ni transferencias."""
 import socketserver
+import socket
 import ssl
 import threading
 import time
@@ -54,6 +55,15 @@ class ServiceHandler(socketserver.BaseRequestHandler):
             return
         if protocol == "ssh-banner":
             self.request.sendall(b"SSH-2.0-SoloBanner_Educativo\r\n")
+            # Cierre ordenado: un close con datos entrantes sin leer puede producir RST
+            # y descartar el banner en Windows. No hay negociación ni autenticación.
+            self.request.shutdown(socket.SHUT_WR)
+            try:
+                for _ in range(16):
+                    if not self.request.recv(8192):
+                        break
+            except OSError:
+                pass
             return
         self.request.sendall(b"220-Laboratorio educativo\r\n220 Sin inicio de sesion\r\n")
         with self.request.makefile("rb") as stream:

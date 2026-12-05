@@ -64,6 +64,6 @@ test_scenario_bundle_compare_and_preferences_through_http (test_user_stories.Pan
 test_shutdown_closes_only_owned_panel_and_preserves_history (test_user_stories.PanelHistoryTests.test_shutdown_closes_only_owned_panel_and_preserves_history) ... ok
 
 ----------------------------------------------------------------------
-Ran 64 tests in 16.202s
+Ran 64 tests in 16.276s
 
 OK
