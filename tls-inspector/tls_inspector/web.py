@@ -4,6 +4,7 @@ import html
 import json
 import secrets
 import socket
+import socketserver
 import sqlite3
 import threading
 import os
@@ -324,7 +325,8 @@ def make_panel(config, db, host="127.0.0.1", port=8765):
         def server_bind(self):
             if os.name == "nt":
                 self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-            super().server_bind()
+            socketserver.TCPServer.server_bind(self)
+            self.server_name, self.server_port = self.server_address[:2]
     server = LocalServer((host, port), PanelHandler)
     address = f"[{host}]" if host == "::1" else host
     server.authority = f"{address}:{server.server_port}"

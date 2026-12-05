@@ -221,7 +221,8 @@ class MailTests(unittest.TestCase):
     def test_smtp_starttls_without_login_or_message(self):
         with fixtures.running(LabService("smtp", 0, self.directory)) as server:
             service = {"ip": "127.0.0.1", "port": server.server_address[1], "protocol": "smtp", "expected_name": "lab.test", "ca_file": str(self.directory/"ca.pem")}
-            result = inspect(service)
+            with patch("socket.getfqdn", side_effect=AssertionError("DNS local no solicitado")), patch("socket.getaddrinfo", side_effect=AssertionError("DNS")):
+                result = inspect(service)
         self.assertEqual(result["status"], "completo", result["errors"])
         self.assertEqual(server.actions, ["ehlo lab.test", "STARTTLS"])
         self.assertTrue(result["observations"]["tls_present"]["value"])

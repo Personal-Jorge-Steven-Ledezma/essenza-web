@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import venv
+from contextlib import closing
 from pathlib import Path
 
 
@@ -46,7 +47,7 @@ def prepare(prefix, source):
             raise
     old_db, new_db = source / "reports" / "history.sqlite3", data / "history.sqlite3"
     if old_db.exists() and not new_db.exists():
-        with sqlite3.connect(old_db) as original, sqlite3.connect(new_db) as migrated:
+        with closing(sqlite3.connect(old_db)) as original, closing(sqlite3.connect(new_db)) as migrated, migrated:
             original.backup(migrated)
         sessions = old_db.parent / "sessions"
         if sessions.exists():

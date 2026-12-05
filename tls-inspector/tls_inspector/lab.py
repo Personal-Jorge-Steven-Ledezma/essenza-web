@@ -2,6 +2,7 @@
 import argparse
 import ipaddress
 import ssl
+import socketserver
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -68,7 +69,11 @@ class LabHandler(BaseHTTPRequestHandler):
 
 
 def make_server(port, directory=None, key_type="rsa"):
-    server = HTTPServer(("127.0.0.1", port), LabHandler)
+    class LoopbackHTTPServer(HTTPServer):
+        def server_bind(self):
+            socketserver.TCPServer.server_bind(self)
+            self.server_name, self.server_port = self.server_address[:2]
+    server = LoopbackHTTPServer(("127.0.0.1", port), LabHandler)
     try:
         if directory is not None:
             context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)

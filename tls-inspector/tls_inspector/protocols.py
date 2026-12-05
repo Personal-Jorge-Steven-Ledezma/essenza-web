@@ -107,7 +107,7 @@ def inspect_mail(sock, service, result, context):
     from .engine import tls_socket, record_tls
     protocol = service["protocol"]
     if protocol == "smtp":
-        client = smtplib.SMTP(timeout=3)
+        client = smtplib.SMTP(local_hostname="lab.test", timeout=3)
         client.sock = sock
         try:
             code, greeting = client.getreply()
