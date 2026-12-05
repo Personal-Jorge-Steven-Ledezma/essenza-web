@@ -1,0 +1,21 @@
+{
+  "conclusion": "success",
+  "jobs": [
+    {
+      "conclusion": "success",
+      "name": "tests (macos-latest)"
+    },
+    {
+      "conclusion": "success",
+      "name": "tests (windows-latest)"
+    },
+    {
+      "conclusion": "success",
+      "name": "tests (ubuntu-latest)"
+    }
+  ],
+  "tested_commit": "e3f2723d42eb00e0a6f5b6765102118caba9ae14",
+  "url": "https://github.com/Personal-Jorge-Steven-Ledezma/essenza-web/actions/runs/47543496240",
+  "local_suite_test_count": 64,
+  "manual_installation_and_browser_validation": "pendiente en equipos del usuario"
+}

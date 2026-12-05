@@ -42,5 +42,5 @@ def diagnostics(runtime=None):
             "limits": ["Destinos activos exclusivamente loopback", "Una conexión por inspección; sin autenticación de usuario",
                        "Grupo TLS y firma del saludo no expuestos por el adaptador: no observados",
                        "Lectura local de evidencias adicionales; validación de firma/cadena no implementada",
-                       "Windows/macOS nativos pendientes de prueba; no hay certificación de seguridad"],
+                       "Instalación y uso gráfico en equipos Windows/macOS del usuario pendientes de validar; sin certificación de seguridad"],
             "glossary": GLOSSARY}

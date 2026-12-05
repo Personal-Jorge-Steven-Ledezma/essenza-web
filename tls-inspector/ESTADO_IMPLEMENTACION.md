@@ -2,6 +2,8 @@
 
 Entrega local del 5 de diciembre de 2026. Este estado sustituye las filas de trabajo pendiente de la revisión inicial de `PLAN_IMPLEMENTACION.md`; aquel documento se conserva como trazabilidad de la priorización. Implementar una función no equivale a validar todas las plataformas ni a cumplir literalmente los criterios incompatibles del documento original.
 
+La suite de 64 pruebas pasó además en runners Ubuntu, Windows y macOS de GitHub para el commit `e3f2723`, después de corregir cierre de SQLite, resolución de nombre local en SMTP y cierre del servidor SSH sintético. La evidencia y el enlace de ejecución están en `evidence/user-stories-ci.json`. Esto no valida instaladores autónomos, accesos gráficos ni los equipos particulares del usuario.
+
 ## Cobertura por historia
 
 | Historia | Implementado y disponible | Límites que permanecen |
@@ -82,7 +84,7 @@ Ejecutar:
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-Solo se ha verificado este entorno Linux/WSL2. Windows/macOS nativos, interfaz gráfica de navegador, presentación de CSV en Excel/LibreOffice, CI remoto e instalación completa por plataforma se declaran pendientes. Un workflow no ejecutado no es evidencia de compatibilidad.
+Se verificó el entorno local Linux/WSL2 y la suite automatizada en runners Ubuntu, Windows y macOS. Interfaz gráfica de navegador, presentación de CSV en Excel/LibreOffice, instalación completa y accesos por plataforma en equipos del usuario siguen pendientes. La evidencia de CI identifica el commit probado; un workflow no ejecutado por sí solo no acredita compatibilidad.
 
 - [CycloneDX 1.6 y esquemas](https://cyclonedx.org/docs/1.6/json/): contrato del CBOM. Copias locales y licencia en `schemas/`.
 - [IANA TLS Parameters](https://www.iana.org/assignments/tls-parameters): códigos de Supported Groups y SignatureScheme usados por los mapas exactos.

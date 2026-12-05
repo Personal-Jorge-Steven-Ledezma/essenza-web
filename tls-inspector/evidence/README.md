@@ -2,6 +2,8 @@
 
 ## Actualización 1.7.1 · Historias implementadas y despliegue local
 
+También pasó la misma suite en runners Ubuntu, Windows y macOS, commit `e3f2723`. `user-stories-ci.json` conserva el enlace y las conclusiones por sistema. Se corrigieron los fallos detectados de cierre de SQLite, resolución implícita del nombre local en SMTP y cierre TCP del servidor SSH sintético; dos ejecuciones del commit final aprobaron los tres sistemas. Las validaciones de instalación completa e interfaz gráfica en equipos del usuario siguen pendientes.
+
 La suite actual contiene **64 pruebas aprobadas**; ejecución registrada en `user-stories-tests.txt`. Incluye los casos anteriores y las nuevas funciones de paquetes, comparación, CBOM, ciclo de vida, correo STARTTLS, escenarios PQC y lectores de archivos locales. `pip check` no encontró inconsistencias. La sintaxis del JavaScript se comprobó con `node --check`. Los conteos de las secciones posteriores corresponden a ejecuciones históricas anteriores.
 
 `user-stories-deployment.json` registra la comprobación HTTP real del panel 1.7.1 en `127.0.0.1:8766`: Acerca de y versión coincidentes, 54 entradas conservadas y pendientes, CBOM validado con el esquema oficial local y descarga de una sesión ZIP con manifiesto correcto. No se contactaron las URL del inventario. El ZIP de muestra y el respaldo previo de SQLite permanecen en `reports/`, ignorado por Git.
