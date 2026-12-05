@@ -2,6 +2,8 @@
 
 ## Interfaz 1.7.2 · Referencia visual del usuario
 
+Las 68 pruebas de esta entrega también pasaron en runners Ubuntu, Windows y macOS para `dd75e58`. El enlace de CI y las conclusiones por plataforma están en `ui-reference-browser.json`. La revisión de navegador es Chromium headless en Linux con tamaños de escritorio/móvil emulado, independiente de la suite multiplataforma.
+
 `ui-reference-tests.txt` registra 68 pruebas locales aprobadas. Las cuatro nuevas comprueban estructura y asociaciones accesibles de pestañas, campos de destino solo de lectura, persistencia y escape del operador declarado, preferencias de descarga y rechazo de metadatos manipulados antes de conectar.
 
 `ui-reference-browser.json` documenta la revisión real con Chromium headless: siete pestañas, selección del servicio sin enviar una inspección, teclado, enlaces con fragmento, escritorio 1440×1080 y móvil emulado 390×844 sin desbordamiento horizontal. No hubo errores de navegador ni peticiones externas. Se corrigió la pérdida de foco al navegar con teclado. Las capturas son `ui-reference-desktop.png` y `ui-reference-mobile.png`; el panel sigue conservando 54 entradas pendientes. La captura original del profesor solo se utilizó como referencia visual, sin solicitar ni usar su código o instalador.

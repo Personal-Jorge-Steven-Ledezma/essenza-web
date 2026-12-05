@@ -18,5 +18,25 @@
   "browser_errors": [],
   "external_requests": [],
   "screenshots": "reports/ui-reference/desktop.png and mobile.png",
-  "scope": "Read-only browser QA; no target connections, history or preferences modified."
+  "scope": "Read-only browser QA; no target connections, history or preferences modified.",
+  "native_test_suite_count": 68,
+  "native_ci": {
+    "conclusion": "success",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "tests (windows-latest)"
+      },
+      {
+        "conclusion": "success",
+        "name": "tests (ubuntu-latest)"
+      },
+      {
+        "conclusion": "success",
+        "name": "tests (macos-latest)"
+      }
+    ],
+    "tested_commit": "dd75e586e5ebede2acacb21e6c030b99aeac1316",
+    "url": "https://github.com/Personal-Jorge-Steven-Ledezma/essenza-web/actions/runs/47545460137"
+  }
 }

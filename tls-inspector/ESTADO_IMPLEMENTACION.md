@@ -8,6 +8,8 @@ La suite de 64 pruebas pasó además en runners Ubuntu, Windows y macOS de GitHu
 
 ## Cobertura por historia
 
+La actualización visual 1.7.2 también aprobó la suite de 68 pruebas en Ubuntu, Windows y macOS, commit `dd75e58`. Su evidencia específica se conserva en `evidence/ui-reference-browser.json`, junto con el resultado de la revisión de navegador; no modifica los pendientes de instalación o uso manual en los equipos del usuario.
+
 | Historia | Implementado y disponible | Límites que permanecen |
 |---|---|---|
 | HU-01 | HTTP conserva su protocolo; HTTPS registra versión/suite, certificado público, emisor, SAN, vigencia, huella, clave y firma del emisor. Confianza/nombre separados. Plazo total de inspección de 8 s | Sin notas A–F. Grupo/firma TLS de sesión no expuestos por el adaptador permanecen no observados. No clasifica DV/OV/EV |
