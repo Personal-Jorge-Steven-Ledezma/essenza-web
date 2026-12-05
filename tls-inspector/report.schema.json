@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tls-inspector:report:1.7",
+  "title": "Informes de evidencia 1.7 (array)",
+  "type": "array",
+  "items": {"$ref": "#/$defs/report"},
+  "$defs": {
+    "target": {"type": "object"},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "label"],
+      "properties": {
+        "kind": {"enum": ["shodan", "manual", "synthetic", "lab", "local_file"]},
+        "label": {"type": "string"}
+      }
+    },
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["value", "level", "method", "source", "observed_at_utc", "target"],
+      "properties": {
+        "value": {},
+        "level": {"enum": ["no observado", "sintético", "observado por la fuente", "anunciado", "observado", "negociado", "verificado"]},
+        "method": {"type": "string"},
+        "source": {"$ref": "#/$defs/source"},
+        "observed_at_utc": {"type": ["string", "null"], "format": "date-time"},
+        "target": {"$ref": "#/$defs/target"}
+      }
+    },
+    "report": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "id", "mode", "created_at_utc", "observed_at_utc", "source", "target", "status", "observations", "errors", "interpretation"],
+      "properties": {
+        "schema_version": {"const": "1.7"},
+        "id": {"type": "string", "format": "uuid"},
+        "mode": {"enum": ["passive", "lab", "local_certificate"]},
+        "created_at_utc": {"type": "string", "format": "date-time"},
+        "observed_at_utc": {"type": ["string", "null"], "format": "date-time"},
+        "source": {"$ref": "#/$defs/source"},
+        "target": {"$ref": "#/$defs/target"},
+        "status": {"enum": ["completo", "fallido", "pendiente de evidencia"]},
+        "observations": {"type": "object", "additionalProperties": {"$ref": "#/$defs/observation"}},
+        "errors": {"type": "array", "items": {"type": "string"}},
+        "interpretation": {
+          "type": "object", "additionalProperties": false,
+          "required": ["key_exchange", "authentication", "scope"],
+          "properties": {
+            "key_exchange": {"type": "string"},
+            "authentication": {"type": "string"},
+            "scope": {"type": "string"}
+          }
+        }
+      },
+      "allOf": [{
+        "if": {"properties": {"mode": {"const": "passive"}}},
+        "then": {"properties": {"observations": {"additionalProperties": {
+          "properties": {"level": {"enum": ["no observado", "sintético", "observado por la fuente"]}}
+        }}}}
+      }, {
+        "if": {"properties": {"observed_at_utc": {"type": "null"}}},
+        "then": {"properties": {
+          "mode": {"const": "passive"},
+          "status": {"const": "pendiente de evidencia"},
+          "observations": {"additionalProperties": {"properties": {
+            "level": {"const": "no observado"}, "value": {"type": "null"},
+            "observed_at_utc": {"type": "null"}
+          }}}
+        }}
+      }]
+    }
+  }
+}

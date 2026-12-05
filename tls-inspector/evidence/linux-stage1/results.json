@@ -1,0 +1,1458 @@
+[
+  {
+    "schema_version": "1.7",
+    "id": "7a11d728-c9d7-48c4-b81f-8fa1cae6a83a",
+    "mode": "lab",
+    "created_at_utc": "2026-12-05T14:46:24.887874Z",
+    "observed_at_utc": "2026-12-05T14:46:24.887900Z",
+    "source": {
+      "kind": "lab",
+      "label": "Conexi\u00f3n local iniciada por el usuario"
+    },
+    "target": {
+      "ip": "127.0.0.1",
+      "port": 35309,
+      "protocol": "http"
+    },
+    "status": "completo",
+    "observations": {
+      "tls_version": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:24.887900Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 35309,
+          "protocol": "http"
+        }
+      },
+      "cipher_suite": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:24.887900Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 35309,
+          "protocol": "http"
+        }
+      },
+      "key_exchange_group": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:24.887900Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 35309,
+          "protocol": "http"
+        }
+      },
+      "certificate": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:24.887900Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 35309,
+          "protocol": "http"
+        }
+      },
+      "certificate_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:24.887900Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 35309,
+          "protocol": "http"
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:24.887900Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 35309,
+          "protocol": "http"
+        }
+      },
+      "tls_present": {
+        "value": false,
+        "level": "observado",
+        "method": "Conexi\u00f3n HTTP sin TLS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:24.887900Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 35309,
+          "protocol": "http"
+        }
+      },
+      "chain_trust": {
+        "value": {
+          "status": "no aplica: HTTP"
+        },
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:24.887900Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 35309,
+          "protocol": "http"
+        }
+      },
+      "name_match": {
+        "value": {
+          "status": "no aplica: HTTP"
+        },
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:24.887900Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 35309,
+          "protocol": "http"
+        }
+      },
+      "http_status": {
+        "value": 302,
+        "level": "observado",
+        "method": "Respuesta a GET /; sin redirecciones",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:24.887900Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 35309,
+          "protocol": "http"
+        }
+      },
+      "http_location": {
+        "value": "https://example.invalid/no-visitar",
+        "level": "observado",
+        "method": "Cabecera literal; no visitada",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:24.887900Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 35309,
+          "protocol": "http"
+        }
+      }
+    },
+    "errors": [],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "no observado",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  },
+  {
+    "schema_version": "1.7",
+    "id": "75cf4cd4-765f-4355-a83b-59aa2f651235",
+    "mode": "lab",
+    "created_at_utc": "2026-12-05T14:46:25.391373Z",
+    "observed_at_utc": "2026-12-05T14:46:25.391383Z",
+    "source": {
+      "kind": "lab",
+      "label": "Conexi\u00f3n local iniciada por el usuario"
+    },
+    "target": {
+      "ip": "127.0.0.1",
+      "port": 45981,
+      "protocol": "https",
+      "expected_name": "lab.test",
+      "ca_file": null
+    },
+    "status": "completo",
+    "observations": {
+      "tls_version": {
+        "value": "TLSv1.3",
+        "level": "negociado",
+        "method": "SSLSocket.version",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.391383Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45981,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "cipher_suite": {
+        "value": "TLS_AES_256_GCM_SHA384",
+        "level": "negociado",
+        "method": "SSLSocket.cipher (nombre OpenSSL)",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.391383Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45981,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "key_exchange_group": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.391383Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45981,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "certificate": {
+        "value": {
+          "subject": "CN=lab.test",
+          "issuer": "CN=CA educativa local",
+          "serial_hex": "3a8b92530ba280ada57afbd969d1dd739c6f9172",
+          "san": [
+            {
+              "type": "DNSName",
+              "value": "lab.test"
+            },
+            {
+              "type": "IPAddress",
+              "value": "127.0.0.1"
+            },
+            {
+              "type": "IPAddress",
+              "value": "::1"
+            }
+          ],
+          "not_before_utc": "2026-12-05T14:41:24+00:00",
+          "not_after_utc": "2026-12-12T14:46:24+00:00",
+          "valid_at_local_clock": true,
+          "sha256": "f20ee9f1728bd380e8f72f60ea7bb588def07f746396e80779616a6d698798b8",
+          "public_key": {
+            "type": "RSA",
+            "size_bits": 2048,
+            "curve": null
+          },
+          "signature": {
+            "oid": "1.2.840.10045.4.3.2",
+            "hash": "sha256"
+          }
+        },
+        "level": "observado",
+        "method": "X.509 recibido; PyCA cryptography",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.391383Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45981,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "certificate_signature": {
+        "value": {
+          "oid": "1.2.840.10045.4.3.2",
+          "hash": "sha256"
+        },
+        "level": "observado",
+        "method": "OID del certificado del emisor",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.391383Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45981,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.391383Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45981,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "tls_present": {
+        "value": true,
+        "level": "observado",
+        "method": "Saludo TLS completado",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.391383Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45981,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "chain_trust": {
+        "value": {
+          "status": "validada",
+          "revocation": "no verificada"
+        },
+        "level": "verificado",
+        "method": "OpenSSL CERT_REQUIRED; CA configurada o almac\u00e9n predeterminado",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.391383Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45981,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "name_match": {
+        "value": {
+          "status": "coincide",
+          "expected_name": "lab.test"
+        },
+        "level": "verificado",
+        "method": "service-identity; SAN",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.391383Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45981,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "http_status": {
+        "value": 302,
+        "level": "observado",
+        "method": "Respuesta a GET /; sin redirecciones",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.391383Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45981,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "http_location": {
+        "value": "https://example.invalid/no-visitar",
+        "level": "observado",
+        "method": "Cabecera literal; no visitada",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.391383Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45981,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      }
+    },
+    "errors": [],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "cl\u00e1sico (clave del certificado); firma del saludo no observada",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  },
+  {
+    "schema_version": "1.7",
+    "id": "24ce0843-6969-46be-831c-dd14bcc6ad17",
+    "mode": "lab",
+    "created_at_utc": "2026-12-05T14:46:25.897882Z",
+    "observed_at_utc": "2026-12-05T14:46:25.897936Z",
+    "source": {
+      "kind": "lab",
+      "label": "Conexi\u00f3n local iniciada por el usuario"
+    },
+    "target": {
+      "ip": "127.0.0.1",
+      "port": 39065,
+      "protocol": "https",
+      "expected_name": "otro.test",
+      "ca_file": null
+    },
+    "status": "fallido",
+    "observations": {
+      "tls_version": {
+        "value": "TLSv1.3",
+        "level": "negociado",
+        "method": "SSLSocket.version",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.897936Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39065,
+          "protocol": "https",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "cipher_suite": {
+        "value": "TLS_AES_256_GCM_SHA384",
+        "level": "negociado",
+        "method": "SSLSocket.cipher (nombre OpenSSL)",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.897936Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39065,
+          "protocol": "https",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "key_exchange_group": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.897936Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39065,
+          "protocol": "https",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "certificate": {
+        "value": {
+          "subject": "CN=lab.test",
+          "issuer": "CN=CA educativa local",
+          "serial_hex": "3a8b92530ba280ada57afbd969d1dd739c6f9172",
+          "san": [
+            {
+              "type": "DNSName",
+              "value": "lab.test"
+            },
+            {
+              "type": "IPAddress",
+              "value": "127.0.0.1"
+            },
+            {
+              "type": "IPAddress",
+              "value": "::1"
+            }
+          ],
+          "not_before_utc": "2026-12-05T14:41:24+00:00",
+          "not_after_utc": "2026-12-12T14:46:24+00:00",
+          "valid_at_local_clock": true,
+          "sha256": "f20ee9f1728bd380e8f72f60ea7bb588def07f746396e80779616a6d698798b8",
+          "public_key": {
+            "type": "RSA",
+            "size_bits": 2048,
+            "curve": null
+          },
+          "signature": {
+            "oid": "1.2.840.10045.4.3.2",
+            "hash": "sha256"
+          }
+        },
+        "level": "observado",
+        "method": "X.509 recibido; PyCA cryptography",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.897936Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39065,
+          "protocol": "https",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "certificate_signature": {
+        "value": {
+          "oid": "1.2.840.10045.4.3.2",
+          "hash": "sha256"
+        },
+        "level": "observado",
+        "method": "OID del certificado del emisor",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.897936Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39065,
+          "protocol": "https",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.897936Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39065,
+          "protocol": "https",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "tls_present": {
+        "value": true,
+        "level": "observado",
+        "method": "Saludo TLS completado",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.897936Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39065,
+          "protocol": "https",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "chain_trust": {
+        "value": {
+          "status": "validada",
+          "revocation": "no verificada"
+        },
+        "level": "verificado",
+        "method": "OpenSSL CERT_REQUIRED; CA configurada o almac\u00e9n predeterminado",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.897936Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39065,
+          "protocol": "https",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "name_match": {
+        "value": {
+          "status": "no coincide",
+          "expected_name": "otro.test",
+          "reason": "VerificationError(errors=[DNSMismatch(mismatched_id=DNS_ID(hostname=b'otro.test'))])"
+        },
+        "level": "verificado",
+        "method": "service-identity; SAN",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.897936Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39065,
+          "protocol": "https",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      }
+    },
+    "errors": [
+      "El certificado no coincide con el nombre esperado."
+    ],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "cl\u00e1sico (clave del certificado); firma del saludo no observada",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  },
+  {
+    "schema_version": "1.7",
+    "id": "52efb0f2-f00c-435b-96bb-eac07eafef71",
+    "mode": "lab",
+    "created_at_utc": "2026-12-05T14:46:25.902131Z",
+    "observed_at_utc": "2026-12-05T14:46:25.902138Z",
+    "source": {
+      "kind": "lab",
+      "label": "Conexi\u00f3n local iniciada por el usuario"
+    },
+    "target": {
+      "ip": "127.0.0.1",
+      "port": 45265,
+      "protocol": "https",
+      "expected_name": "lab.test",
+      "ca_file": null
+    },
+    "status": "fallido",
+    "observations": {
+      "tls_version": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.902138Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45265,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "cipher_suite": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.902138Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45265,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "key_exchange_group": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.902138Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45265,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "certificate": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.902138Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45265,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "certificate_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.902138Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45265,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.902138Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45265,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "tls_present": {
+        "value": null,
+        "level": "no observado",
+        "method": "Pendiente de saludo TLS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.902138Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45265,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "chain_trust": {
+        "value": {
+          "status": "fallida",
+          "verify_code": 20,
+          "reason": "unable to get local issuer certificate"
+        },
+        "level": "verificado",
+        "method": "OpenSSL CERT_REQUIRED",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.902138Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45265,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "name_match": {
+        "value": {
+          "status": "no observado"
+        },
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.902138Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 45265,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      }
+    },
+    "errors": [
+      "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    ],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "no observado",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  },
+  {
+    "schema_version": "1.7",
+    "id": "6460e524-88e3-45c9-8cb4-af00be9de91d",
+    "mode": "lab",
+    "created_at_utc": "2026-12-05T14:46:25.904642Z",
+    "observed_at_utc": "2026-12-05T14:46:25.904648Z",
+    "source": {
+      "kind": "lab",
+      "label": "Conexi\u00f3n local iniciada por el usuario"
+    },
+    "target": {
+      "ip": "127.0.0.1",
+      "port": 43777,
+      "protocol": "https",
+      "expected_name": "lab.test",
+      "ca_file": null
+    },
+    "status": "completo",
+    "observations": {
+      "tls_version": {
+        "value": "TLSv1.3",
+        "level": "negociado",
+        "method": "SSLSocket.version",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.904648Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 43777,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "cipher_suite": {
+        "value": "TLS_AES_256_GCM_SHA384",
+        "level": "negociado",
+        "method": "SSLSocket.cipher (nombre OpenSSL)",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.904648Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 43777,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "key_exchange_group": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.904648Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 43777,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "certificate": {
+        "value": {
+          "subject": "CN=lab.test",
+          "issuer": "CN=CA educativa local",
+          "serial_hex": "290391a6dab5d7d6639728c4b5a66bec8f342f06",
+          "san": [
+            {
+              "type": "DNSName",
+              "value": "lab.test"
+            },
+            {
+              "type": "IPAddress",
+              "value": "127.0.0.1"
+            },
+            {
+              "type": "IPAddress",
+              "value": "::1"
+            }
+          ],
+          "not_before_utc": "2026-12-05T14:41:24+00:00",
+          "not_after_utc": "2026-12-12T14:46:24+00:00",
+          "valid_at_local_clock": true,
+          "sha256": "bda3255ce9bb69368f78882ef0e60500db3f8c0adfa283a61351bdab77423597",
+          "public_key": {
+            "type": "EC",
+            "size_bits": 256,
+            "curve": "secp256r1"
+          },
+          "signature": {
+            "oid": "1.2.840.10045.4.3.2",
+            "hash": "sha256"
+          }
+        },
+        "level": "observado",
+        "method": "X.509 recibido; PyCA cryptography",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.904648Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 43777,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "certificate_signature": {
+        "value": {
+          "oid": "1.2.840.10045.4.3.2",
+          "hash": "sha256"
+        },
+        "level": "observado",
+        "method": "OID del certificado del emisor",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.904648Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 43777,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.904648Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 43777,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "tls_present": {
+        "value": true,
+        "level": "observado",
+        "method": "Saludo TLS completado",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.904648Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 43777,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "chain_trust": {
+        "value": {
+          "status": "validada",
+          "revocation": "no verificada"
+        },
+        "level": "verificado",
+        "method": "OpenSSL CERT_REQUIRED; CA configurada o almac\u00e9n predeterminado",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.904648Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 43777,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "name_match": {
+        "value": {
+          "status": "coincide",
+          "expected_name": "lab.test"
+        },
+        "level": "verificado",
+        "method": "service-identity; SAN",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.904648Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 43777,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "http_status": {
+        "value": 302,
+        "level": "observado",
+        "method": "Respuesta a GET /; sin redirecciones",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.904648Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 43777,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "http_location": {
+        "value": "https://example.invalid/no-visitar",
+        "level": "observado",
+        "method": "Cabecera literal; no visitada",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T14:46:25.904648Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 43777,
+          "protocol": "https",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      }
+    },
+    "errors": [],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "cl\u00e1sico (clave del certificado); firma del saludo no observada",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  },
+  {
+    "schema_version": "1.7",
+    "id": "14d737e0-2d08-4d0c-bfb9-dcd5a9219848",
+    "mode": "passive",
+    "created_at_utc": "2026-12-05T14:46:26.409156Z",
+    "observed_at_utc": "2026-12-05T15:00:00Z",
+    "source": {
+      "kind": "synthetic",
+      "label": "Datos inventados; no es una consulta Shodan"
+    },
+    "target": {
+      "url": "https://example.invalid:443/",
+      "name": "Ejemplo educativo externo ficticio",
+      "ip": "192.0.2.10",
+      "port": 443,
+      "protocol": "https"
+    },
+    "status": "completo",
+    "observations": {
+      "tls_version": {
+        "value": "TLSv1.3",
+        "level": "sint\u00e9tico",
+        "method": "Importaci\u00f3n local; sin comprobaci\u00f3n de red",
+        "source": {
+          "kind": "synthetic",
+          "label": "Datos inventados; no es una consulta Shodan"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "https://example.invalid:443/",
+          "name": "Ejemplo educativo externo ficticio",
+          "ip": "192.0.2.10",
+          "port": 443,
+          "protocol": "https"
+        }
+      },
+      "cipher_suite": {
+        "value": "TLS_AES_256_GCM_SHA384",
+        "level": "sint\u00e9tico",
+        "method": "Importaci\u00f3n local; sin comprobaci\u00f3n de red",
+        "source": {
+          "kind": "synthetic",
+          "label": "Datos inventados; no es una consulta Shodan"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "https://example.invalid:443/",
+          "name": "Ejemplo educativo externo ficticio",
+          "ip": "192.0.2.10",
+          "port": 443,
+          "protocol": "https"
+        }
+      },
+      "key_exchange_group": {
+        "value": "X25519MLKEM768",
+        "level": "sint\u00e9tico",
+        "method": "Importaci\u00f3n local; sin comprobaci\u00f3n de red",
+        "source": {
+          "kind": "synthetic",
+          "label": "Datos inventados; no es una consulta Shodan"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "https://example.invalid:443/",
+          "name": "Ejemplo educativo externo ficticio",
+          "ip": "192.0.2.10",
+          "port": 443,
+          "protocol": "https"
+        }
+      },
+      "certificate": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "synthetic",
+          "label": "Datos inventados; no es una consulta Shodan"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "https://example.invalid:443/",
+          "name": "Ejemplo educativo externo ficticio",
+          "ip": "192.0.2.10",
+          "port": 443,
+          "protocol": "https"
+        }
+      },
+      "certificate_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "synthetic",
+          "label": "Datos inventados; no es una consulta Shodan"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "https://example.invalid:443/",
+          "name": "Ejemplo educativo externo ficticio",
+          "ip": "192.0.2.10",
+          "port": 443,
+          "protocol": "https"
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "synthetic",
+          "label": "Datos inventados; no es una consulta Shodan"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "https://example.invalid:443/",
+          "name": "Ejemplo educativo externo ficticio",
+          "ip": "192.0.2.10",
+          "port": 443,
+          "protocol": "https"
+        }
+      },
+      "certificate_public_key_type": {
+        "value": "RSA",
+        "level": "sint\u00e9tico",
+        "method": "Importaci\u00f3n local; sin comprobaci\u00f3n de red",
+        "source": {
+          "kind": "synthetic",
+          "label": "Datos inventados; no es una consulta Shodan"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "https://example.invalid:443/",
+          "name": "Ejemplo educativo externo ficticio",
+          "ip": "192.0.2.10",
+          "port": 443,
+          "protocol": "https"
+        }
+      },
+      "certificate_public_key_bits": {
+        "value": 2048,
+        "level": "sint\u00e9tico",
+        "method": "Importaci\u00f3n local; sin comprobaci\u00f3n de red",
+        "source": {
+          "kind": "synthetic",
+          "label": "Datos inventados; no es una consulta Shodan"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "https://example.invalid:443/",
+          "name": "Ejemplo educativo externo ficticio",
+          "ip": "192.0.2.10",
+          "port": 443,
+          "protocol": "https"
+        }
+      },
+      "certificate_signature_oid": {
+        "value": "1.2.840.113549.1.1.11",
+        "level": "sint\u00e9tico",
+        "method": "Importaci\u00f3n local; sin comprobaci\u00f3n de red",
+        "source": {
+          "kind": "synthetic",
+          "label": "Datos inventados; no es una consulta Shodan"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "https://example.invalid:443/",
+          "name": "Ejemplo educativo externo ficticio",
+          "ip": "192.0.2.10",
+          "port": 443,
+          "protocol": "https"
+        }
+      }
+    },
+    "errors": [],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "no observado",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  },
+  {
+    "schema_version": "1.7",
+    "id": "76d90564-852a-4859-b860-84cd6439eb36",
+    "mode": "passive",
+    "created_at_utc": "2026-12-05T14:46:26.409239Z",
+    "observed_at_utc": "2026-12-05T15:00:00Z",
+    "source": {
+      "kind": "synthetic",
+      "label": "HTTP inventado"
+    },
+    "target": {
+      "url": "http://example.invalid:80/",
+      "name": "Redirecci\u00f3n ficticia",
+      "ip": "192.0.2.11",
+      "port": 80,
+      "protocol": "http"
+    },
+    "status": "completo",
+    "observations": {
+      "tls_version": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "synthetic",
+          "label": "HTTP inventado"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "http://example.invalid:80/",
+          "name": "Redirecci\u00f3n ficticia",
+          "ip": "192.0.2.11",
+          "port": 80,
+          "protocol": "http"
+        }
+      },
+      "cipher_suite": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "synthetic",
+          "label": "HTTP inventado"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "http://example.invalid:80/",
+          "name": "Redirecci\u00f3n ficticia",
+          "ip": "192.0.2.11",
+          "port": 80,
+          "protocol": "http"
+        }
+      },
+      "key_exchange_group": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "synthetic",
+          "label": "HTTP inventado"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "http://example.invalid:80/",
+          "name": "Redirecci\u00f3n ficticia",
+          "ip": "192.0.2.11",
+          "port": 80,
+          "protocol": "http"
+        }
+      },
+      "certificate": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "synthetic",
+          "label": "HTTP inventado"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "http://example.invalid:80/",
+          "name": "Redirecci\u00f3n ficticia",
+          "ip": "192.0.2.11",
+          "port": 80,
+          "protocol": "http"
+        }
+      },
+      "certificate_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "synthetic",
+          "label": "HTTP inventado"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "http://example.invalid:80/",
+          "name": "Redirecci\u00f3n ficticia",
+          "ip": "192.0.2.11",
+          "port": 80,
+          "protocol": "http"
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "synthetic",
+          "label": "HTTP inventado"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "http://example.invalid:80/",
+          "name": "Redirecci\u00f3n ficticia",
+          "ip": "192.0.2.11",
+          "port": 80,
+          "protocol": "http"
+        }
+      },
+      "http_status": {
+        "value": 302,
+        "level": "sint\u00e9tico",
+        "method": "Importaci\u00f3n local; sin comprobaci\u00f3n de red",
+        "source": {
+          "kind": "synthetic",
+          "label": "HTTP inventado"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "http://example.invalid:80/",
+          "name": "Redirecci\u00f3n ficticia",
+          "ip": "192.0.2.11",
+          "port": 80,
+          "protocol": "http"
+        }
+      },
+      "http_location": {
+        "value": "https://example.invalid/",
+        "level": "sint\u00e9tico",
+        "method": "Importaci\u00f3n local; sin comprobaci\u00f3n de red",
+        "source": {
+          "kind": "synthetic",
+          "label": "HTTP inventado"
+        },
+        "observed_at_utc": "2026-12-05T15:00:00Z",
+        "target": {
+          "url": "http://example.invalid:80/",
+          "name": "Redirecci\u00f3n ficticia",
+          "ip": "192.0.2.11",
+          "port": 80,
+          "protocol": "http"
+        }
+      }
+    },
+    "errors": [],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "no observado",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  }
+]

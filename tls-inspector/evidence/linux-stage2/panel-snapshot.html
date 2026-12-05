@@ -1,0 +1,2375 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1"><title>TLS Inspector 1.7 · Laboratorio</title>
+      <link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head><body>
+      <header><div><p class="eyebrow">EDICIÓN EDUCATIVA · ETAPAS 1 Y 2</p><h1>TLS Inspector <span>1.7</span></h1>
+      <p>Inventario criptográfico defensivo en tu equipo.</p></div><span class="local">Solo loopback</span></header>
+      <nav aria-label="Secciones"><a href="#laboratorio">Laboratorio</a><a href="#inventario">Inventario pasivo</a>
+      <a href="#historial">Historial</a><a href="/export.json">Exportar JSON</a><a href="/export.csv">Exportar CSV</a></nav>
+      <main><section id="laboratorio"><div class="section-heading"><h2>Servicios del laboratorio</h2><span>Una conexión manual por vez</span></div>
+      <p>Elige un servicio permitido. El nombre esperado de TLS no cambia la IP de conexión. Las URL importadas son datos.</p>
+      <div class="cards"><article class="card"><h3>HTTP</h3><p>Respuesta y Location, sin seguir redirecciones.</p><p class="muted">Sin inspección local</p><form action="/inspect" method="post"><input type="hidden" name="csrf" value="TOKEN-OMITIDO-SESION-FINALIZADA">
+                  <input type="hidden" name="service_id" value="http-local">
+                  <p><strong>http-local</strong><br><span>127.0.0.1:8080</span></p>
+                  <button type="button" disabled>Inspeccionar este servicio</button></form></article><article class="card"><h3>HTTPS</h3><p>TLS, certificado, confianza y nombre por separado.</p><p class="muted">Sin inspección local</p><form action="/inspect" method="post"><input type="hidden" name="csrf" value="TOKEN-OMITIDO-SESION-FINALIZADA">
+                  <input type="hidden" name="service_id" value="https-local">
+                  <p><strong>https-local</strong><br><span>127.0.0.1:8443</span></p>
+                  <button type="button" disabled>Inspeccionar este servicio</button></form><form action="/inspect" method="post"><input type="hidden" name="csrf" value="TOKEN-OMITIDO-SESION-FINALIZADA">
+                  <input type="hidden" name="service_id" value="https-wrong-name">
+                  <p><strong>https-wrong-name</strong><br><span>127.0.0.1:8443</span></p>
+                  <button type="button" disabled>Inspeccionar este servicio</button></form><form action="/inspect" method="post"><input type="hidden" name="csrf" value="TOKEN-OMITIDO-SESION-FINALIZADA">
+                  <input type="hidden" name="service_id" value="https-untrusted">
+                  <p><strong>https-untrusted</strong><br><span>127.0.0.1:8443</span></p>
+                  <button type="button" disabled>Inspeccionar este servicio</button></form></article><article class="card"><h3>SSH</h3><p>Transporte y clave de host, sin autenticar.</p><p class="muted">Última inspección: fallido</p><form action="/inspect" method="post"><input type="hidden" name="csrf" value="TOKEN-OMITIDO-SESION-FINALIZADA">
+                  <input type="hidden" name="service_id" value="ssh-local">
+                  <p><strong>ssh-local</strong><br><span>127.0.0.1:2222</span></p>
+                  <button type="button" disabled>Inspeccionar este servicio</button></form></article><article class="card"><h3>FTP</h3><p>Solo saludo, sin iniciar sesión.</p><p class="muted">Última inspección: completo</p><form action="/inspect" method="post"><input type="hidden" name="csrf" value="TOKEN-OMITIDO-SESION-FINALIZADA">
+                  <input type="hidden" name="service_id" value="ftp-local">
+                  <p><strong>ftp-local</strong><br><span>127.0.0.1:2121</span></p>
+                  <button type="button" disabled>Inspeccionar este servicio</button></form></article><article class="card"><h3>FTPS</h3><p>AUTH TLS y canal de control; datos no observados.</p><p class="muted">Última inspección: fallido</p><form action="/inspect" method="post"><input type="hidden" name="csrf" value="TOKEN-OMITIDO-SESION-FINALIZADA">
+                  <input type="hidden" name="service_id" value="ftps-local">
+                  <p><strong>ftps-local</strong><br><span>127.0.0.1:2122</span></p>
+                  <button type="button" disabled>Inspeccionar este servicio</button></form></article></div></section>
+      <section id="inventario"><h2>Inventario pasivo</h2><p>Registrar e importar no genera tráfico. Shodan se conserva como observación de la fuente.</p>
+      <div class="forms"><form action="/import" method="post" class="card"><input type="hidden" name="csrf" value="TOKEN-OMITIDO-SESION-FINALIZADA"><h3>Importar JSON local</h3>
+      <label for="local-file">Leer archivo en este navegador</label><input id="local-file" type="file" accept=".json,application/json">
+      <label for="document">Contenido según inventory.schema.json</label><textarea id="document" name="document" rows="10" required maxlength="1900000" spellcheck="false"></textarea>
+      <p id="file-message" role="status" class="muted">El archivo se importa al pulsar el botón.</p><button type="button" disabled>Importar sin conexión</button></form>
+      <form action="/add" method="post" class="card"><input type="hidden" name="csrf" value="TOKEN-OMITIDO-SESION-FINALIZADA"><h3>Captura manual</h3>
+      <label>Nombre<input name="name" required maxlength="255"></label>
+      <label>URL sin credenciales ni consultas<input name="url" required maxlength="2048" placeholder="ssh://example.invalid:22/"></label>
+      <div class="pair"><label>IP observada<input name="ip" required maxlength="45"></label><label>Puerto<input name="port" type="number" min="1" max="65535" required></label></div>
+      <label>Protocolo<select name="protocol"><option value="http">HTTP</option><option value="https">HTTPS</option><option value="ssh">SSH</option><option value="ftp">FTP</option><option value="ftps">FTPS</option></select></label>
+      <label>Fecha de observación con zona<input name="observed_at" placeholder="2026-12-05T15:00:00Z" required></label>
+      <label>Fuente<select name="source_kind"><option value="synthetic">Sintética</option><option value="manual">Manual</option><option value="shodan">Shodan (copia manual)</option></select></label>
+      <label>Descripción de la fuente<input name="source_label" required maxlength="500"></label>
+      <label>Banner observado, sin secretos<textarea name="banner" rows="2" maxlength="2000"></textarea></label>
+      <button type="button" disabled>Guardar observación pasiva</button></form></div>
+      <h3>Registros pasivos recientes</h3><article class="record"><div class="record-head"><strong>http://example.invalid:80/</strong>
+          <span class="badge complete">completo</span></div>
+          <p>passive · synthetic · 2026-12-05T15:00:00Z</p>
+          <p>Intercambio: no observado<br>
+          Autenticación: no observado</p>
+          <details><summary>Ver evidencia, fuente y errores</summary><pre>[
+  {
+    &quot;schema_version&quot;: &quot;1.7&quot;,
+    &quot;id&quot;: &quot;a4cdd406-10b1-420b-8517-db1b042c485a&quot;,
+    &quot;mode&quot;: &quot;passive&quot;,
+    &quot;created_at_utc&quot;: &quot;2026-12-05T15:00:23.226181Z&quot;,
+    &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+    &quot;source&quot;: {
+      &quot;kind&quot;: &quot;synthetic&quot;,
+      &quot;label&quot;: &quot;HTTP inventado&quot;
+    },
+    &quot;target&quot;: {
+      &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+      &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+      &quot;ip&quot;: &quot;192.0.2.11&quot;,
+      &quot;port&quot;: 80,
+      &quot;protocol&quot;: &quot;http&quot;
+    },
+    &quot;status&quot;: &quot;completo&quot;,
+    &quot;observations&quot;: {
+      &quot;tls_version&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;cipher_suite&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;key_exchange_group&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;certificate&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;certificate_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;handshake_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;http_status&quot;: {
+        &quot;value&quot;: 302,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;http_location&quot;: {
+        &quot;value&quot;: &quot;https://example.invalid/&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      }
+    },
+    &quot;errors&quot;: [],
+    &quot;interpretation&quot;: {
+      &quot;key_exchange&quot;: &quot;no observado&quot;,
+      &quot;authentication&quot;: &quot;no observado&quot;,
+      &quot;scope&quot;: &quot;Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado.&quot;
+    }
+  }
+]
+</pre></details></article><article class="record"><div class="record-head"><strong>https://example.invalid:443/</strong>
+          <span class="badge complete">completo</span></div>
+          <p>passive · synthetic · 2026-12-05T15:00:00Z</p>
+          <p>Intercambio: no observado<br>
+          Autenticación: no observado</p>
+          <details><summary>Ver evidencia, fuente y errores</summary><pre>[
+  {
+    &quot;schema_version&quot;: &quot;1.7&quot;,
+    &quot;id&quot;: &quot;c0bb84fc-48a9-4ec8-9ad4-a7b69444f318&quot;,
+    &quot;mode&quot;: &quot;passive&quot;,
+    &quot;created_at_utc&quot;: &quot;2026-12-05T15:00:23.226154Z&quot;,
+    &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+    &quot;source&quot;: {
+      &quot;kind&quot;: &quot;synthetic&quot;,
+      &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+    },
+    &quot;target&quot;: {
+      &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+      &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+      &quot;ip&quot;: &quot;192.0.2.10&quot;,
+      &quot;port&quot;: 443,
+      &quot;protocol&quot;: &quot;https&quot;
+    },
+    &quot;status&quot;: &quot;completo&quot;,
+    &quot;observations&quot;: {
+      &quot;tls_version&quot;: {
+        &quot;value&quot;: &quot;TLSv1.3&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;cipher_suite&quot;: {
+        &quot;value&quot;: &quot;TLS_AES_256_GCM_SHA384&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;key_exchange_group&quot;: {
+        &quot;value&quot;: &quot;X25519MLKEM768&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;certificate&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;certificate_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;handshake_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;certificate_public_key_type&quot;: {
+        &quot;value&quot;: &quot;RSA&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;certificate_public_key_bits&quot;: {
+        &quot;value&quot;: 2048,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;certificate_signature_oid&quot;: {
+        &quot;value&quot;: &quot;1.2.840.113549.1.1.11&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;banner&quot;: {
+        &quot;value&quot;: &quot;=1+1&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      }
+    },
+    &quot;errors&quot;: [],
+    &quot;interpretation&quot;: {
+      &quot;key_exchange&quot;: &quot;no observado&quot;,
+      &quot;authentication&quot;: &quot;no observado&quot;,
+      &quot;scope&quot;: &quot;Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado.&quot;
+    }
+  }
+]
+</pre></details></article></section>
+      <section id="historial"><div class="section-heading"><h2>Historial local</h2><span>Hasta 200 registros recientes</span></div>
+      <p>Las exportaciones incluyen todo el historial. Las horas son del reloj local expresadas en UTC, sin sello validado.</p><article class="record"><div class="record-head"><strong>http://example.invalid:80/</strong>
+          <span class="badge complete">completo</span></div>
+          <p>passive · synthetic · 2026-12-05T15:00:00Z</p>
+          <p>Intercambio: no observado<br>
+          Autenticación: no observado</p>
+          <details><summary>Ver evidencia, fuente y errores</summary><pre>[
+  {
+    &quot;schema_version&quot;: &quot;1.7&quot;,
+    &quot;id&quot;: &quot;a4cdd406-10b1-420b-8517-db1b042c485a&quot;,
+    &quot;mode&quot;: &quot;passive&quot;,
+    &quot;created_at_utc&quot;: &quot;2026-12-05T15:00:23.226181Z&quot;,
+    &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+    &quot;source&quot;: {
+      &quot;kind&quot;: &quot;synthetic&quot;,
+      &quot;label&quot;: &quot;HTTP inventado&quot;
+    },
+    &quot;target&quot;: {
+      &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+      &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+      &quot;ip&quot;: &quot;192.0.2.11&quot;,
+      &quot;port&quot;: 80,
+      &quot;protocol&quot;: &quot;http&quot;
+    },
+    &quot;status&quot;: &quot;completo&quot;,
+    &quot;observations&quot;: {
+      &quot;tls_version&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;cipher_suite&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;key_exchange_group&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;certificate&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;certificate_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;handshake_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;http_status&quot;: {
+        &quot;value&quot;: 302,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      },
+      &quot;http_location&quot;: {
+        &quot;value&quot;: &quot;https://example.invalid/&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;HTTP inventado&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;http://example.invalid:80/&quot;,
+          &quot;name&quot;: &quot;Redirecci\u00f3n ficticia&quot;,
+          &quot;ip&quot;: &quot;192.0.2.11&quot;,
+          &quot;port&quot;: 80,
+          &quot;protocol&quot;: &quot;http&quot;
+        }
+      }
+    },
+    &quot;errors&quot;: [],
+    &quot;interpretation&quot;: {
+      &quot;key_exchange&quot;: &quot;no observado&quot;,
+      &quot;authentication&quot;: &quot;no observado&quot;,
+      &quot;scope&quot;: &quot;Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado.&quot;
+    }
+  }
+]
+</pre></details></article><article class="record"><div class="record-head"><strong>https://example.invalid:443/</strong>
+          <span class="badge complete">completo</span></div>
+          <p>passive · synthetic · 2026-12-05T15:00:00Z</p>
+          <p>Intercambio: no observado<br>
+          Autenticación: no observado</p>
+          <details><summary>Ver evidencia, fuente y errores</summary><pre>[
+  {
+    &quot;schema_version&quot;: &quot;1.7&quot;,
+    &quot;id&quot;: &quot;c0bb84fc-48a9-4ec8-9ad4-a7b69444f318&quot;,
+    &quot;mode&quot;: &quot;passive&quot;,
+    &quot;created_at_utc&quot;: &quot;2026-12-05T15:00:23.226154Z&quot;,
+    &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+    &quot;source&quot;: {
+      &quot;kind&quot;: &quot;synthetic&quot;,
+      &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+    },
+    &quot;target&quot;: {
+      &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+      &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+      &quot;ip&quot;: &quot;192.0.2.10&quot;,
+      &quot;port&quot;: 443,
+      &quot;protocol&quot;: &quot;https&quot;
+    },
+    &quot;status&quot;: &quot;completo&quot;,
+    &quot;observations&quot;: {
+      &quot;tls_version&quot;: {
+        &quot;value&quot;: &quot;TLSv1.3&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;cipher_suite&quot;: {
+        &quot;value&quot;: &quot;TLS_AES_256_GCM_SHA384&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;key_exchange_group&quot;: {
+        &quot;value&quot;: &quot;X25519MLKEM768&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;certificate&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;certificate_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;handshake_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;certificate_public_key_type&quot;: {
+        &quot;value&quot;: &quot;RSA&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;certificate_public_key_bits&quot;: {
+        &quot;value&quot;: 2048,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;certificate_signature_oid&quot;: {
+        &quot;value&quot;: &quot;1.2.840.113549.1.1.11&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      },
+      &quot;banner&quot;: {
+        &quot;value&quot;: &quot;=1+1&quot;,
+        &quot;level&quot;: &quot;sint\u00e9tico&quot;,
+        &quot;method&quot;: &quot;Importaci\u00f3n local; sin comprobaci\u00f3n de red&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;synthetic&quot;,
+          &quot;label&quot;: &quot;Datos inventados; no es una consulta Shodan&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:00Z&quot;,
+        &quot;target&quot;: {
+          &quot;url&quot;: &quot;https://example.invalid:443/&quot;,
+          &quot;name&quot;: &quot;Ejemplo educativo externo ficticio&quot;,
+          &quot;ip&quot;: &quot;192.0.2.10&quot;,
+          &quot;port&quot;: 443,
+          &quot;protocol&quot;: &quot;https&quot;
+        }
+      }
+    },
+    &quot;errors&quot;: [],
+    &quot;interpretation&quot;: {
+      &quot;key_exchange&quot;: &quot;no observado&quot;,
+      &quot;authentication&quot;: &quot;no observado&quot;,
+      &quot;scope&quot;: &quot;Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado.&quot;
+    }
+  }
+]
+</pre></details></article><article class="record"><div class="record-head"><strong>127.0.0.1:44709</strong>
+          <span class="badge failed">fallido</span></div>
+          <p>lab · lab · 2026-12-05T15:00:22.703025Z</p>
+          <p>Intercambio: no observado<br>
+          Autenticación: no observado</p>
+          <details><summary>Ver evidencia, fuente y errores</summary><pre>[
+  {
+    &quot;schema_version&quot;: &quot;1.7&quot;,
+    &quot;id&quot;: &quot;5782d8d5-9f00-4c52-86e1-c2ff84e14da2&quot;,
+    &quot;mode&quot;: &quot;lab&quot;,
+    &quot;created_at_utc&quot;: &quot;2026-12-05T15:00:22.703014Z&quot;,
+    &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+    &quot;source&quot;: {
+      &quot;kind&quot;: &quot;lab&quot;,
+      &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+    },
+    &quot;target&quot;: {
+      &quot;ip&quot;: &quot;127.0.0.1&quot;,
+      &quot;port&quot;: 44709,
+      &quot;protocol&quot;: &quot;ftps&quot;,
+      &quot;expected_name&quot;: &quot;lab.test&quot;,
+      &quot;ca_file&quot;: null
+    },
+    &quot;status&quot;: &quot;fallido&quot;,
+    &quot;observations&quot;: {
+      &quot;tls_version&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;cipher_suite&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;key_exchange_group&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;certificate&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;certificate_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;handshake_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;tls_present&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;Pendiente de saludo TLS&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;chain_trust&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;fallida&quot;,
+          &quot;verify_code&quot;: 20,
+          &quot;reason&quot;: &quot;unable to get local issuer certificate&quot;
+        },
+        &quot;level&quot;: &quot;verificado&quot;,
+        &quot;method&quot;: &quot;OpenSSL CERT_REQUIRED&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;name_match&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;no observado&quot;
+        },
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;ftp_greeting&quot;: {
+        &quot;value&quot;: &quot;220-Laboratorio educativo\n220 Sin inicio de sesion&quot;,
+        &quot;level&quot;: &quot;anunciado&quot;,
+        &quot;method&quot;: &quot;Saludo recibido; sin USER/PASS&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;ftps_control_tls&quot;: {
+        &quot;value&quot;: false,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;Pendiente de AUTH TLS&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;ftps_data_protection&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;Solo canal de control; no se abre ni prueba canal de datos&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;ftp_auth_tls_response&quot;: {
+        &quot;value&quot;: &quot;234 Iniciar TLS&quot;,
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;Respuesta del control a AUTH TLS&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.703025Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44709,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      }
+    },
+    &quot;errors&quot;: [
+      &quot;[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)&quot;
+    ],
+    &quot;interpretation&quot;: {
+      &quot;key_exchange&quot;: &quot;no observado&quot;,
+      &quot;authentication&quot;: &quot;no observado&quot;,
+      &quot;scope&quot;: &quot;Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado.&quot;
+    }
+  }
+]
+</pre></details></article><article class="record"><div class="record-head"><strong>127.0.0.1:37505</strong>
+          <span class="badge failed">fallido</span></div>
+          <p>lab · lab · 2026-12-05T15:00:22.200547Z</p>
+          <p>Intercambio: no observado<br>
+          Autenticación: clásico (clave del certificado); firma del saludo no observada</p>
+          <details><summary>Ver evidencia, fuente y errores</summary><pre>[
+  {
+    &quot;schema_version&quot;: &quot;1.7&quot;,
+    &quot;id&quot;: &quot;2050599b-b7f0-4af8-8d91-76e918d9899d&quot;,
+    &quot;mode&quot;: &quot;lab&quot;,
+    &quot;created_at_utc&quot;: &quot;2026-12-05T15:00:22.200535Z&quot;,
+    &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+    &quot;source&quot;: {
+      &quot;kind&quot;: &quot;lab&quot;,
+      &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+    },
+    &quot;target&quot;: {
+      &quot;ip&quot;: &quot;127.0.0.1&quot;,
+      &quot;port&quot;: 37505,
+      &quot;protocol&quot;: &quot;ftps&quot;,
+      &quot;expected_name&quot;: &quot;otro.test&quot;,
+      &quot;ca_file&quot;: null
+    },
+    &quot;status&quot;: &quot;fallido&quot;,
+    &quot;observations&quot;: {
+      &quot;tls_version&quot;: {
+        &quot;value&quot;: &quot;TLSv1.3&quot;,
+        &quot;level&quot;: &quot;negociado&quot;,
+        &quot;method&quot;: &quot;SSLSocket.version&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;cipher_suite&quot;: {
+        &quot;value&quot;: &quot;TLS_AES_256_GCM_SHA384&quot;,
+        &quot;level&quot;: &quot;negociado&quot;,
+        &quot;method&quot;: &quot;SSLSocket.cipher (nombre OpenSSL)&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;key_exchange_group&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;certificate&quot;: {
+        &quot;value&quot;: {
+          &quot;subject&quot;: &quot;CN=lab.test&quot;,
+          &quot;issuer&quot;: &quot;CN=CA educativa local&quot;,
+          &quot;serial_hex&quot;: &quot;278e815ffa11bac4919f84af7b6e14b0dd11965a&quot;,
+          &quot;san&quot;: [
+            {
+              &quot;type&quot;: &quot;DNSName&quot;,
+              &quot;value&quot;: &quot;lab.test&quot;
+            },
+            {
+              &quot;type&quot;: &quot;IPAddress&quot;,
+              &quot;value&quot;: &quot;127.0.0.1&quot;
+            },
+            {
+              &quot;type&quot;: &quot;IPAddress&quot;,
+              &quot;value&quot;: &quot;::1&quot;
+            }
+          ],
+          &quot;not_before_utc&quot;: &quot;2026-12-05T14:55:20+00:00&quot;,
+          &quot;not_after_utc&quot;: &quot;2026-12-12T15:00:20+00:00&quot;,
+          &quot;valid_at_local_clock&quot;: true,
+          &quot;sha256&quot;: &quot;e1177c989473d682e3239fc649d747627628dc6e641c0098ce9a6e538cfaf889&quot;,
+          &quot;public_key&quot;: {
+            &quot;type&quot;: &quot;RSA&quot;,
+            &quot;size_bits&quot;: 2048,
+            &quot;curve&quot;: null
+          },
+          &quot;signature&quot;: {
+            &quot;oid&quot;: &quot;1.2.840.10045.4.3.2&quot;,
+            &quot;hash&quot;: &quot;sha256&quot;
+          }
+        },
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;X.509 recibido; PyCA cryptography&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;certificate_signature&quot;: {
+        &quot;value&quot;: {
+          &quot;oid&quot;: &quot;1.2.840.10045.4.3.2&quot;,
+          &quot;hash&quot;: &quot;sha256&quot;
+        },
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;OID del certificado del emisor&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;handshake_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;tls_present&quot;: {
+        &quot;value&quot;: true,
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;Saludo TLS completado&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;chain_trust&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;validada&quot;,
+          &quot;revocation&quot;: &quot;no verificada&quot;
+        },
+        &quot;level&quot;: &quot;verificado&quot;,
+        &quot;method&quot;: &quot;OpenSSL CERT_REQUIRED; CA configurada o almac\u00e9n predeterminado&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;name_match&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;no coincide&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;reason&quot;: &quot;VerificationError(errors=[DNSMismatch(mismatched_id=DNS_ID(hostname=b&#x27;otro.test&#x27;))])&quot;
+        },
+        &quot;level&quot;: &quot;verificado&quot;,
+        &quot;method&quot;: &quot;service-identity; SAN&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;ftp_greeting&quot;: {
+        &quot;value&quot;: &quot;220-Laboratorio educativo\n220 Sin inicio de sesion&quot;,
+        &quot;level&quot;: &quot;anunciado&quot;,
+        &quot;method&quot;: &quot;Saludo recibido; sin USER/PASS&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;ftps_control_tls&quot;: {
+        &quot;value&quot;: true,
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;Saludo TLS del canal de control completado&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;ftps_data_protection&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;Solo canal de control; no se abre ni prueba canal de datos&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;ftp_auth_tls_response&quot;: {
+        &quot;value&quot;: &quot;234 Iniciar TLS&quot;,
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;Respuesta del control a AUTH TLS&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:22.200547Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 37505,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;otro.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      }
+    },
+    &quot;errors&quot;: [
+      &quot;El certificado no coincide con el nombre esperado.&quot;
+    ],
+    &quot;interpretation&quot;: {
+      &quot;key_exchange&quot;: &quot;no observado&quot;,
+      &quot;authentication&quot;: &quot;cl\u00e1sico (clave del certificado); firma del saludo no observada&quot;,
+      &quot;scope&quot;: &quot;Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado.&quot;
+    }
+  }
+]
+</pre></details></article><article class="record"><div class="record-head"><strong>127.0.0.1:41123</strong>
+          <span class="badge complete">completo</span></div>
+          <p>lab · lab · 2026-12-05T15:00:21.698072Z</p>
+          <p>Intercambio: no observado<br>
+          Autenticación: clásico (clave del certificado); firma del saludo no observada</p>
+          <details><summary>Ver evidencia, fuente y errores</summary><pre>[
+  {
+    &quot;schema_version&quot;: &quot;1.7&quot;,
+    &quot;id&quot;: &quot;d35383e2-8ccd-4207-8210-1b08720014f0&quot;,
+    &quot;mode&quot;: &quot;lab&quot;,
+    &quot;created_at_utc&quot;: &quot;2026-12-05T15:00:21.698061Z&quot;,
+    &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+    &quot;source&quot;: {
+      &quot;kind&quot;: &quot;lab&quot;,
+      &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+    },
+    &quot;target&quot;: {
+      &quot;ip&quot;: &quot;127.0.0.1&quot;,
+      &quot;port&quot;: 41123,
+      &quot;protocol&quot;: &quot;ftps&quot;,
+      &quot;expected_name&quot;: &quot;lab.test&quot;,
+      &quot;ca_file&quot;: null
+    },
+    &quot;status&quot;: &quot;completo&quot;,
+    &quot;observations&quot;: {
+      &quot;tls_version&quot;: {
+        &quot;value&quot;: &quot;TLSv1.3&quot;,
+        &quot;level&quot;: &quot;negociado&quot;,
+        &quot;method&quot;: &quot;SSLSocket.version&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;cipher_suite&quot;: {
+        &quot;value&quot;: &quot;TLS_AES_256_GCM_SHA384&quot;,
+        &quot;level&quot;: &quot;negociado&quot;,
+        &quot;method&quot;: &quot;SSLSocket.cipher (nombre OpenSSL)&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;key_exchange_group&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;certificate&quot;: {
+        &quot;value&quot;: {
+          &quot;subject&quot;: &quot;CN=lab.test&quot;,
+          &quot;issuer&quot;: &quot;CN=CA educativa local&quot;,
+          &quot;serial_hex&quot;: &quot;278e815ffa11bac4919f84af7b6e14b0dd11965a&quot;,
+          &quot;san&quot;: [
+            {
+              &quot;type&quot;: &quot;DNSName&quot;,
+              &quot;value&quot;: &quot;lab.test&quot;
+            },
+            {
+              &quot;type&quot;: &quot;IPAddress&quot;,
+              &quot;value&quot;: &quot;127.0.0.1&quot;
+            },
+            {
+              &quot;type&quot;: &quot;IPAddress&quot;,
+              &quot;value&quot;: &quot;::1&quot;
+            }
+          ],
+          &quot;not_before_utc&quot;: &quot;2026-12-05T14:55:20+00:00&quot;,
+          &quot;not_after_utc&quot;: &quot;2026-12-12T15:00:20+00:00&quot;,
+          &quot;valid_at_local_clock&quot;: true,
+          &quot;sha256&quot;: &quot;e1177c989473d682e3239fc649d747627628dc6e641c0098ce9a6e538cfaf889&quot;,
+          &quot;public_key&quot;: {
+            &quot;type&quot;: &quot;RSA&quot;,
+            &quot;size_bits&quot;: 2048,
+            &quot;curve&quot;: null
+          },
+          &quot;signature&quot;: {
+            &quot;oid&quot;: &quot;1.2.840.10045.4.3.2&quot;,
+            &quot;hash&quot;: &quot;sha256&quot;
+          }
+        },
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;X.509 recibido; PyCA cryptography&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;certificate_signature&quot;: {
+        &quot;value&quot;: {
+          &quot;oid&quot;: &quot;1.2.840.10045.4.3.2&quot;,
+          &quot;hash&quot;: &quot;sha256&quot;
+        },
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;OID del certificado del emisor&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;handshake_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;tls_present&quot;: {
+        &quot;value&quot;: true,
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;Saludo TLS completado&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;chain_trust&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;validada&quot;,
+          &quot;revocation&quot;: &quot;no verificada&quot;
+        },
+        &quot;level&quot;: &quot;verificado&quot;,
+        &quot;method&quot;: &quot;OpenSSL CERT_REQUIRED; CA configurada o almac\u00e9n predeterminado&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;name_match&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;coincide&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;
+        },
+        &quot;level&quot;: &quot;verificado&quot;,
+        &quot;method&quot;: &quot;service-identity; SAN&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;ftp_greeting&quot;: {
+        &quot;value&quot;: &quot;220-Laboratorio educativo\n220 Sin inicio de sesion&quot;,
+        &quot;level&quot;: &quot;anunciado&quot;,
+        &quot;method&quot;: &quot;Saludo recibido; sin USER/PASS&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;ftps_control_tls&quot;: {
+        &quot;value&quot;: true,
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;Saludo TLS del canal de control completado&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;ftps_data_protection&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;Solo canal de control; no se abre ni prueba canal de datos&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      },
+      &quot;ftp_auth_tls_response&quot;: {
+        &quot;value&quot;: &quot;234 Iniciar TLS&quot;,
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;Respuesta del control a AUTH TLS&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.698072Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 41123,
+          &quot;protocol&quot;: &quot;ftps&quot;,
+          &quot;expected_name&quot;: &quot;lab.test&quot;,
+          &quot;ca_file&quot;: null
+        }
+      }
+    },
+    &quot;errors&quot;: [],
+    &quot;interpretation&quot;: {
+      &quot;key_exchange&quot;: &quot;no observado&quot;,
+      &quot;authentication&quot;: &quot;cl\u00e1sico (clave del certificado); firma del saludo no observada&quot;,
+      &quot;scope&quot;: &quot;Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado.&quot;
+    }
+  }
+]
+</pre></details></article><article class="record"><div class="record-head"><strong>127.0.0.1:39801</strong>
+          <span class="badge complete">completo</span></div>
+          <p>lab · lab · 2026-12-05T15:00:21.194537Z</p>
+          <p>Intercambio: no observado<br>
+          Autenticación: no observado</p>
+          <details><summary>Ver evidencia, fuente y errores</summary><pre>[
+  {
+    &quot;schema_version&quot;: &quot;1.7&quot;,
+    &quot;id&quot;: &quot;e7170e51-40a8-4846-925a-78ce6f4d736d&quot;,
+    &quot;mode&quot;: &quot;lab&quot;,
+    &quot;created_at_utc&quot;: &quot;2026-12-05T15:00:21.194525Z&quot;,
+    &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.194537Z&quot;,
+    &quot;source&quot;: {
+      &quot;kind&quot;: &quot;lab&quot;,
+      &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+    },
+    &quot;target&quot;: {
+      &quot;ip&quot;: &quot;127.0.0.1&quot;,
+      &quot;port&quot;: 39801,
+      &quot;protocol&quot;: &quot;ftp&quot;
+    },
+    &quot;status&quot;: &quot;completo&quot;,
+    &quot;observations&quot;: {
+      &quot;tls_version&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.194537Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39801,
+          &quot;protocol&quot;: &quot;ftp&quot;
+        }
+      },
+      &quot;cipher_suite&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.194537Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39801,
+          &quot;protocol&quot;: &quot;ftp&quot;
+        }
+      },
+      &quot;key_exchange_group&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.194537Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39801,
+          &quot;protocol&quot;: &quot;ftp&quot;
+        }
+      },
+      &quot;certificate&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.194537Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39801,
+          &quot;protocol&quot;: &quot;ftp&quot;
+        }
+      },
+      &quot;certificate_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.194537Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39801,
+          &quot;protocol&quot;: &quot;ftp&quot;
+        }
+      },
+      &quot;handshake_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.194537Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39801,
+          &quot;protocol&quot;: &quot;ftp&quot;
+        }
+      },
+      &quot;tls_present&quot;: {
+        &quot;value&quot;: false,
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;Protocolo sin TLS&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.194537Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39801,
+          &quot;protocol&quot;: &quot;ftp&quot;
+        }
+      },
+      &quot;chain_trust&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;no aplica: protocolo sin TLS&quot;
+        },
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.194537Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39801,
+          &quot;protocol&quot;: &quot;ftp&quot;
+        }
+      },
+      &quot;name_match&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;no aplica: protocolo sin TLS&quot;
+        },
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.194537Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39801,
+          &quot;protocol&quot;: &quot;ftp&quot;
+        }
+      },
+      &quot;ftp_greeting&quot;: {
+        &quot;value&quot;: &quot;220-Laboratorio educativo\n220 Sin inicio de sesion&quot;,
+        &quot;level&quot;: &quot;anunciado&quot;,
+        &quot;method&quot;: &quot;Saludo recibido; sin USER/PASS&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:21.194537Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39801,
+          &quot;protocol&quot;: &quot;ftp&quot;
+        }
+      }
+    },
+    &quot;errors&quot;: [],
+    &quot;interpretation&quot;: {
+      &quot;key_exchange&quot;: &quot;no observado&quot;,
+      &quot;authentication&quot;: &quot;no observado&quot;,
+      &quot;scope&quot;: &quot;Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado.&quot;
+    }
+  }
+]
+</pre></details></article><article class="record"><div class="record-head"><strong>127.0.0.1:39135</strong>
+          <span class="badge failed">fallido</span></div>
+          <p>lab · lab · 2026-12-05T15:00:20.692722Z</p>
+          <p>Intercambio: no observado<br>
+          Autenticación: no observado</p>
+          <details><summary>Ver evidencia, fuente y errores</summary><pre>[
+  {
+    &quot;schema_version&quot;: &quot;1.7&quot;,
+    &quot;id&quot;: &quot;d63b30f4-e7be-4685-9d34-971897eb32a0&quot;,
+    &quot;mode&quot;: &quot;lab&quot;,
+    &quot;created_at_utc&quot;: &quot;2026-12-05T15:00:20.692712Z&quot;,
+    &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+    &quot;source&quot;: {
+      &quot;kind&quot;: &quot;lab&quot;,
+      &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+    },
+    &quot;target&quot;: {
+      &quot;ip&quot;: &quot;127.0.0.1&quot;,
+      &quot;port&quot;: 39135,
+      &quot;protocol&quot;: &quot;ssh&quot;
+    },
+    &quot;status&quot;: &quot;fallido&quot;,
+    &quot;observations&quot;: {
+      &quot;tls_version&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;cipher_suite&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;key_exchange_group&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;certificate&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;certificate_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;handshake_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;tls_present&quot;: {
+        &quot;value&quot;: false,
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;Protocolo sin TLS&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;chain_trust&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;no aplica: protocolo sin TLS&quot;
+        },
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;name_match&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;no aplica: protocolo sin TLS&quot;
+        },
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;ssh_banner&quot;: {
+        &quot;value&quot;: &quot;SSH-2.0-SoloBanner_Educativo&quot;,
+        &quot;level&quot;: &quot;anunciado&quot;,
+        &quot;method&quot;: &quot;Identificaci\u00f3n remota recibida por Paramiko&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;ssh_key_exchange&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;ssh_host_algorithm&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;ssh_host_key&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;ssh_handshake&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;ssh_host_key_trust&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;no verificada&quot;
+        },
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No se consulta known_hosts; una huella no prueba la identidad del servicio&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.692722Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 39135,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      }
+    },
+    &quot;errors&quot;: [
+      &quot;SSH: EOFError: &quot;
+    ],
+    &quot;interpretation&quot;: {
+      &quot;key_exchange&quot;: &quot;no observado&quot;,
+      &quot;authentication&quot;: &quot;no observado&quot;,
+      &quot;scope&quot;: &quot;Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado.&quot;
+    }
+  }
+]
+</pre></details></article><article class="record"><div class="record-head"><strong>127.0.0.1:44131</strong>
+          <span class="badge complete">completo</span></div>
+          <p>lab · lab · 2026-12-05T15:00:20.190233Z</p>
+          <p>Intercambio: no observado<br>
+          Autenticación: clásico (clave de host); identidad del host no verificada</p>
+          <details><summary>Ver evidencia, fuente y errores</summary><pre>[
+  {
+    &quot;schema_version&quot;: &quot;1.7&quot;,
+    &quot;id&quot;: &quot;b7e87f2b-8040-4256-84cc-6fb367d6b6bb&quot;,
+    &quot;mode&quot;: &quot;lab&quot;,
+    &quot;created_at_utc&quot;: &quot;2026-12-05T15:00:20.190220Z&quot;,
+    &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+    &quot;source&quot;: {
+      &quot;kind&quot;: &quot;lab&quot;,
+      &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+    },
+    &quot;target&quot;: {
+      &quot;ip&quot;: &quot;127.0.0.1&quot;,
+      &quot;port&quot;: 44131,
+      &quot;protocol&quot;: &quot;ssh&quot;
+    },
+    &quot;status&quot;: &quot;completo&quot;,
+    &quot;observations&quot;: {
+      &quot;tls_version&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;cipher_suite&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;key_exchange_group&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;certificate&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;certificate_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;handshake_signature&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;Sin API p\u00fablica estable para el valor negociado en el adaptador Paramiko&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;tls_present&quot;: {
+        &quot;value&quot;: false,
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;Protocolo sin TLS&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;chain_trust&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;no aplica: protocolo sin TLS&quot;
+        },
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;name_match&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;no aplica: protocolo sin TLS&quot;
+        },
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No disponible&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;ssh_banner&quot;: {
+        &quot;value&quot;: &quot;SSH-2.0-TLSInspector_Lab&quot;,
+        &quot;level&quot;: &quot;anunciado&quot;,
+        &quot;method&quot;: &quot;Identificaci\u00f3n remota recibida por Paramiko&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;ssh_key_exchange&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;Sin API p\u00fablica estable para el valor negociado en el adaptador Paramiko&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;ssh_host_algorithm&quot;: {
+        &quot;value&quot;: null,
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;Sin API p\u00fablica estable para el valor negociado en el adaptador Paramiko&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;ssh_host_key&quot;: {
+        &quot;value&quot;: {
+          &quot;type&quot;: &quot;ssh-rsa&quot;,
+          &quot;size_bits&quot;: 2048,
+          &quot;sha256&quot;: &quot;SHA256:r7pqK96J0c42+rerxdeeC6YFvDn/Kwh9i3Gpn/7+Yjo&quot;
+        },
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;Paramiko get_remote_server_key: clave recibida despu\u00e9s del intercambio&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;ssh_handshake&quot;: {
+        &quot;value&quot;: {
+          &quot;complete&quot;: true,
+          &quot;user_authentication&quot;: &quot;no intentada&quot;
+        },
+        &quot;level&quot;: &quot;observado&quot;,
+        &quot;method&quot;: &quot;Paramiko Transport.start_client; sin auth ni canales&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      },
+      &quot;ssh_host_key_trust&quot;: {
+        &quot;value&quot;: {
+          &quot;status&quot;: &quot;no verificada&quot;
+        },
+        &quot;level&quot;: &quot;no observado&quot;,
+        &quot;method&quot;: &quot;No se consulta known_hosts; una huella no prueba la identidad del servicio&quot;,
+        &quot;source&quot;: {
+          &quot;kind&quot;: &quot;lab&quot;,
+          &quot;label&quot;: &quot;Conexi\u00f3n local iniciada por el usuario&quot;
+        },
+        &quot;observed_at_utc&quot;: &quot;2026-12-05T15:00:20.190233Z&quot;,
+        &quot;target&quot;: {
+          &quot;ip&quot;: &quot;127.0.0.1&quot;,
+          &quot;port&quot;: 44131,
+          &quot;protocol&quot;: &quot;ssh&quot;
+        }
+      }
+    },
+    &quot;errors&quot;: [],
+    &quot;interpretation&quot;: {
+      &quot;key_exchange&quot;: &quot;no observado&quot;,
+      &quot;authentication&quot;: &quot;cl\u00e1sico (clave de host); identidad del host no verificada&quot;,
+      &quot;scope&quot;: &quot;Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado.&quot;
+    }
+  }
+]
+</pre></details></article></section>
+      </main><footer>Sin puntajes ni certificaciones. «No observado» conserva la falta de evidencia. PQC y ampliaciones: etapa 3 pendiente.</footer></body></html>

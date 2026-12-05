@@ -1,0 +1,1537 @@
+[
+  {
+    "schema_version": "1.7",
+    "id": "b7e87f2b-8040-4256-84cc-6fb367d6b6bb",
+    "mode": "lab",
+    "created_at_utc": "2026-12-05T15:00:20.190220Z",
+    "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+    "source": {
+      "kind": "lab",
+      "label": "Conexi\u00f3n local iniciada por el usuario"
+    },
+    "target": {
+      "ip": "127.0.0.1",
+      "port": 44131,
+      "protocol": "ssh"
+    },
+    "status": "completo",
+    "observations": {
+      "tls_version": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "cipher_suite": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "key_exchange_group": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "certificate": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "certificate_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "Sin API p\u00fablica estable para el valor negociado en el adaptador Paramiko",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "tls_present": {
+        "value": false,
+        "level": "observado",
+        "method": "Protocolo sin TLS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "chain_trust": {
+        "value": {
+          "status": "no aplica: protocolo sin TLS"
+        },
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "name_match": {
+        "value": {
+          "status": "no aplica: protocolo sin TLS"
+        },
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "ssh_banner": {
+        "value": "SSH-2.0-TLSInspector_Lab",
+        "level": "anunciado",
+        "method": "Identificaci\u00f3n remota recibida por Paramiko",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "ssh_key_exchange": {
+        "value": null,
+        "level": "no observado",
+        "method": "Sin API p\u00fablica estable para el valor negociado en el adaptador Paramiko",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "ssh_host_algorithm": {
+        "value": null,
+        "level": "no observado",
+        "method": "Sin API p\u00fablica estable para el valor negociado en el adaptador Paramiko",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "ssh_host_key": {
+        "value": {
+          "type": "ssh-rsa",
+          "size_bits": 2048,
+          "sha256": "SHA256:r7pqK96J0c42+rerxdeeC6YFvDn/Kwh9i3Gpn/7+Yjo"
+        },
+        "level": "observado",
+        "method": "Paramiko get_remote_server_key: clave recibida despu\u00e9s del intercambio",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "ssh_handshake": {
+        "value": {
+          "complete": true,
+          "user_authentication": "no intentada"
+        },
+        "level": "observado",
+        "method": "Paramiko Transport.start_client; sin auth ni canales",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      },
+      "ssh_host_key_trust": {
+        "value": {
+          "status": "no verificada"
+        },
+        "level": "no observado",
+        "method": "No se consulta known_hosts; una huella no prueba la identidad del servicio",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.190233Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44131,
+          "protocol": "ssh"
+        }
+      }
+    },
+    "errors": [],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "cl\u00e1sico (clave de host); identidad del host no verificada",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  },
+  {
+    "schema_version": "1.7",
+    "id": "d63b30f4-e7be-4685-9d34-971897eb32a0",
+    "mode": "lab",
+    "created_at_utc": "2026-12-05T15:00:20.692712Z",
+    "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+    "source": {
+      "kind": "lab",
+      "label": "Conexi\u00f3n local iniciada por el usuario"
+    },
+    "target": {
+      "ip": "127.0.0.1",
+      "port": 39135,
+      "protocol": "ssh"
+    },
+    "status": "fallido",
+    "observations": {
+      "tls_version": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "cipher_suite": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "key_exchange_group": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "certificate": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "certificate_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "tls_present": {
+        "value": false,
+        "level": "observado",
+        "method": "Protocolo sin TLS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "chain_trust": {
+        "value": {
+          "status": "no aplica: protocolo sin TLS"
+        },
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "name_match": {
+        "value": {
+          "status": "no aplica: protocolo sin TLS"
+        },
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "ssh_banner": {
+        "value": "SSH-2.0-SoloBanner_Educativo",
+        "level": "anunciado",
+        "method": "Identificaci\u00f3n remota recibida por Paramiko",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "ssh_key_exchange": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "ssh_host_algorithm": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "ssh_host_key": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "ssh_handshake": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      },
+      "ssh_host_key_trust": {
+        "value": {
+          "status": "no verificada"
+        },
+        "level": "no observado",
+        "method": "No se consulta known_hosts; una huella no prueba la identidad del servicio",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:20.692722Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39135,
+          "protocol": "ssh"
+        }
+      }
+    },
+    "errors": [
+      "SSH: EOFError: "
+    ],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "no observado",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  },
+  {
+    "schema_version": "1.7",
+    "id": "e7170e51-40a8-4846-925a-78ce6f4d736d",
+    "mode": "lab",
+    "created_at_utc": "2026-12-05T15:00:21.194525Z",
+    "observed_at_utc": "2026-12-05T15:00:21.194537Z",
+    "source": {
+      "kind": "lab",
+      "label": "Conexi\u00f3n local iniciada por el usuario"
+    },
+    "target": {
+      "ip": "127.0.0.1",
+      "port": 39801,
+      "protocol": "ftp"
+    },
+    "status": "completo",
+    "observations": {
+      "tls_version": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.194537Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39801,
+          "protocol": "ftp"
+        }
+      },
+      "cipher_suite": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.194537Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39801,
+          "protocol": "ftp"
+        }
+      },
+      "key_exchange_group": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.194537Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39801,
+          "protocol": "ftp"
+        }
+      },
+      "certificate": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.194537Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39801,
+          "protocol": "ftp"
+        }
+      },
+      "certificate_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.194537Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39801,
+          "protocol": "ftp"
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.194537Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39801,
+          "protocol": "ftp"
+        }
+      },
+      "tls_present": {
+        "value": false,
+        "level": "observado",
+        "method": "Protocolo sin TLS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.194537Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39801,
+          "protocol": "ftp"
+        }
+      },
+      "chain_trust": {
+        "value": {
+          "status": "no aplica: protocolo sin TLS"
+        },
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.194537Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39801,
+          "protocol": "ftp"
+        }
+      },
+      "name_match": {
+        "value": {
+          "status": "no aplica: protocolo sin TLS"
+        },
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.194537Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39801,
+          "protocol": "ftp"
+        }
+      },
+      "ftp_greeting": {
+        "value": "220-Laboratorio educativo\n220 Sin inicio de sesion",
+        "level": "anunciado",
+        "method": "Saludo recibido; sin USER/PASS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.194537Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 39801,
+          "protocol": "ftp"
+        }
+      }
+    },
+    "errors": [],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "no observado",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  },
+  {
+    "schema_version": "1.7",
+    "id": "d35383e2-8ccd-4207-8210-1b08720014f0",
+    "mode": "lab",
+    "created_at_utc": "2026-12-05T15:00:21.698061Z",
+    "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+    "source": {
+      "kind": "lab",
+      "label": "Conexi\u00f3n local iniciada por el usuario"
+    },
+    "target": {
+      "ip": "127.0.0.1",
+      "port": 41123,
+      "protocol": "ftps",
+      "expected_name": "lab.test",
+      "ca_file": null
+    },
+    "status": "completo",
+    "observations": {
+      "tls_version": {
+        "value": "TLSv1.3",
+        "level": "negociado",
+        "method": "SSLSocket.version",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "cipher_suite": {
+        "value": "TLS_AES_256_GCM_SHA384",
+        "level": "negociado",
+        "method": "SSLSocket.cipher (nombre OpenSSL)",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "key_exchange_group": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "certificate": {
+        "value": {
+          "subject": "CN=lab.test",
+          "issuer": "CN=CA educativa local",
+          "serial_hex": "278e815ffa11bac4919f84af7b6e14b0dd11965a",
+          "san": [
+            {
+              "type": "DNSName",
+              "value": "lab.test"
+            },
+            {
+              "type": "IPAddress",
+              "value": "127.0.0.1"
+            },
+            {
+              "type": "IPAddress",
+              "value": "::1"
+            }
+          ],
+          "not_before_utc": "2026-12-05T14:55:20+00:00",
+          "not_after_utc": "2026-12-12T15:00:20+00:00",
+          "valid_at_local_clock": true,
+          "sha256": "e1177c989473d682e3239fc649d747627628dc6e641c0098ce9a6e538cfaf889",
+          "public_key": {
+            "type": "RSA",
+            "size_bits": 2048,
+            "curve": null
+          },
+          "signature": {
+            "oid": "1.2.840.10045.4.3.2",
+            "hash": "sha256"
+          }
+        },
+        "level": "observado",
+        "method": "X.509 recibido; PyCA cryptography",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "certificate_signature": {
+        "value": {
+          "oid": "1.2.840.10045.4.3.2",
+          "hash": "sha256"
+        },
+        "level": "observado",
+        "method": "OID del certificado del emisor",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "tls_present": {
+        "value": true,
+        "level": "observado",
+        "method": "Saludo TLS completado",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "chain_trust": {
+        "value": {
+          "status": "validada",
+          "revocation": "no verificada"
+        },
+        "level": "verificado",
+        "method": "OpenSSL CERT_REQUIRED; CA configurada o almac\u00e9n predeterminado",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "name_match": {
+        "value": {
+          "status": "coincide",
+          "expected_name": "lab.test"
+        },
+        "level": "verificado",
+        "method": "service-identity; SAN",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "ftp_greeting": {
+        "value": "220-Laboratorio educativo\n220 Sin inicio de sesion",
+        "level": "anunciado",
+        "method": "Saludo recibido; sin USER/PASS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "ftps_control_tls": {
+        "value": true,
+        "level": "observado",
+        "method": "Saludo TLS del canal de control completado",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "ftps_data_protection": {
+        "value": null,
+        "level": "no observado",
+        "method": "Solo canal de control; no se abre ni prueba canal de datos",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "ftp_auth_tls_response": {
+        "value": "234 Iniciar TLS",
+        "level": "observado",
+        "method": "Respuesta del control a AUTH TLS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:21.698072Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 41123,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      }
+    },
+    "errors": [],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "cl\u00e1sico (clave del certificado); firma del saludo no observada",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  },
+  {
+    "schema_version": "1.7",
+    "id": "2050599b-b7f0-4af8-8d91-76e918d9899d",
+    "mode": "lab",
+    "created_at_utc": "2026-12-05T15:00:22.200535Z",
+    "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+    "source": {
+      "kind": "lab",
+      "label": "Conexi\u00f3n local iniciada por el usuario"
+    },
+    "target": {
+      "ip": "127.0.0.1",
+      "port": 37505,
+      "protocol": "ftps",
+      "expected_name": "otro.test",
+      "ca_file": null
+    },
+    "status": "fallido",
+    "observations": {
+      "tls_version": {
+        "value": "TLSv1.3",
+        "level": "negociado",
+        "method": "SSLSocket.version",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "cipher_suite": {
+        "value": "TLS_AES_256_GCM_SHA384",
+        "level": "negociado",
+        "method": "SSLSocket.cipher (nombre OpenSSL)",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "key_exchange_group": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "certificate": {
+        "value": {
+          "subject": "CN=lab.test",
+          "issuer": "CN=CA educativa local",
+          "serial_hex": "278e815ffa11bac4919f84af7b6e14b0dd11965a",
+          "san": [
+            {
+              "type": "DNSName",
+              "value": "lab.test"
+            },
+            {
+              "type": "IPAddress",
+              "value": "127.0.0.1"
+            },
+            {
+              "type": "IPAddress",
+              "value": "::1"
+            }
+          ],
+          "not_before_utc": "2026-12-05T14:55:20+00:00",
+          "not_after_utc": "2026-12-12T15:00:20+00:00",
+          "valid_at_local_clock": true,
+          "sha256": "e1177c989473d682e3239fc649d747627628dc6e641c0098ce9a6e538cfaf889",
+          "public_key": {
+            "type": "RSA",
+            "size_bits": 2048,
+            "curve": null
+          },
+          "signature": {
+            "oid": "1.2.840.10045.4.3.2",
+            "hash": "sha256"
+          }
+        },
+        "level": "observado",
+        "method": "X.509 recibido; PyCA cryptography",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "certificate_signature": {
+        "value": {
+          "oid": "1.2.840.10045.4.3.2",
+          "hash": "sha256"
+        },
+        "level": "observado",
+        "method": "OID del certificado del emisor",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "tls_present": {
+        "value": true,
+        "level": "observado",
+        "method": "Saludo TLS completado",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "chain_trust": {
+        "value": {
+          "status": "validada",
+          "revocation": "no verificada"
+        },
+        "level": "verificado",
+        "method": "OpenSSL CERT_REQUIRED; CA configurada o almac\u00e9n predeterminado",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "name_match": {
+        "value": {
+          "status": "no coincide",
+          "expected_name": "otro.test",
+          "reason": "VerificationError(errors=[DNSMismatch(mismatched_id=DNS_ID(hostname=b'otro.test'))])"
+        },
+        "level": "verificado",
+        "method": "service-identity; SAN",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "ftp_greeting": {
+        "value": "220-Laboratorio educativo\n220 Sin inicio de sesion",
+        "level": "anunciado",
+        "method": "Saludo recibido; sin USER/PASS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "ftps_control_tls": {
+        "value": true,
+        "level": "observado",
+        "method": "Saludo TLS del canal de control completado",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "ftps_data_protection": {
+        "value": null,
+        "level": "no observado",
+        "method": "Solo canal de control; no se abre ni prueba canal de datos",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      },
+      "ftp_auth_tls_response": {
+        "value": "234 Iniciar TLS",
+        "level": "observado",
+        "method": "Respuesta del control a AUTH TLS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.200547Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 37505,
+          "protocol": "ftps",
+          "expected_name": "otro.test",
+          "ca_file": null
+        }
+      }
+    },
+    "errors": [
+      "El certificado no coincide con el nombre esperado."
+    ],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "cl\u00e1sico (clave del certificado); firma del saludo no observada",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  },
+  {
+    "schema_version": "1.7",
+    "id": "5782d8d5-9f00-4c52-86e1-c2ff84e14da2",
+    "mode": "lab",
+    "created_at_utc": "2026-12-05T15:00:22.703014Z",
+    "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+    "source": {
+      "kind": "lab",
+      "label": "Conexi\u00f3n local iniciada por el usuario"
+    },
+    "target": {
+      "ip": "127.0.0.1",
+      "port": 44709,
+      "protocol": "ftps",
+      "expected_name": "lab.test",
+      "ca_file": null
+    },
+    "status": "fallido",
+    "observations": {
+      "tls_version": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "cipher_suite": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "key_exchange_group": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "certificate": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "certificate_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "handshake_signature": {
+        "value": null,
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "tls_present": {
+        "value": null,
+        "level": "no observado",
+        "method": "Pendiente de saludo TLS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "chain_trust": {
+        "value": {
+          "status": "fallida",
+          "verify_code": 20,
+          "reason": "unable to get local issuer certificate"
+        },
+        "level": "verificado",
+        "method": "OpenSSL CERT_REQUIRED",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "name_match": {
+        "value": {
+          "status": "no observado"
+        },
+        "level": "no observado",
+        "method": "No disponible",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "ftp_greeting": {
+        "value": "220-Laboratorio educativo\n220 Sin inicio de sesion",
+        "level": "anunciado",
+        "method": "Saludo recibido; sin USER/PASS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "ftps_control_tls": {
+        "value": false,
+        "level": "no observado",
+        "method": "Pendiente de AUTH TLS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "ftps_data_protection": {
+        "value": null,
+        "level": "no observado",
+        "method": "Solo canal de control; no se abre ni prueba canal de datos",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      },
+      "ftp_auth_tls_response": {
+        "value": "234 Iniciar TLS",
+        "level": "observado",
+        "method": "Respuesta del control a AUTH TLS",
+        "source": {
+          "kind": "lab",
+          "label": "Conexi\u00f3n local iniciada por el usuario"
+        },
+        "observed_at_utc": "2026-12-05T15:00:22.703025Z",
+        "target": {
+          "ip": "127.0.0.1",
+          "port": 44709,
+          "protocol": "ftps",
+          "expected_name": "lab.test",
+          "ca_file": null
+        }
+      }
+    },
+    "errors": [
+      "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)"
+    ],
+    "interpretation": {
+      "key_exchange": "no observado",
+      "authentication": "no observado",
+      "scope": "Sin puntaje ni certificaci\u00f3n; se interpreta solo la evidencia disponible. Hora UTC del reloj local, sin sello temporal validado."
+    }
+  }
+]

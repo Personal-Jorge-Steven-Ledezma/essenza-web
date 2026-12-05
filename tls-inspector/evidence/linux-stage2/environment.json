@@ -1,0 +1,22 @@
+{
+  "generated_at_utc_local_clock": "2026-12-05T15:00:23.742569Z",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "ssl_backend": "OpenSSL 3.0.13 30 Jan 2024",
+  "dependencies": {
+    "cryptography": "51.0.1",
+    "service-identity": "26.1.0",
+    "jsonschema": "4.26.0",
+    "paramiko": "5.1.0"
+  },
+  "expected_status_order": [
+    "completo",
+    "fallido",
+    "completo",
+    "completo",
+    "fallido",
+    "fallido"
+  ],
+  "windows": "pendiente de probar",
+  "description": "PKI y servicios educativos sint\u00e9ticos; conexiones SSH/FTP/FTPS y panel reales en loopback."
+}

@@ -1,0 +1,2 @@
+# Mantener CSV con saltos de línea Windows al descargar el proyecto.
+*.csv text eol=crlf

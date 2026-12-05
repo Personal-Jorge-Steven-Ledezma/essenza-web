@@ -1,0 +1,36 @@
+test_blocks_external_ranges_lists_names_and_unlisted_ports (test_stage1.Stage1Tests.test_blocks_external_ranges_lists_names_and_unlisted_ports) ... ok
+test_cli_import_and_existing_output (test_stage1.Stage1Tests.test_cli_import_and_existing_output) ... ok
+test_ecdsa_key_is_not_session_exchange (test_stage1.Stage1Tests.test_ecdsa_key_is_not_session_exchange) ... ok
+test_http_stays_http_and_does_not_follow_redirect (test_stage1.Stage1Tests.test_http_stays_http_and_does_not_follow_redirect) ... ok
+test_offline_certificate_name_does_not_validate_chain (test_stage1.Stage1Tests.test_offline_certificate_name_does_not_validate_chain) ... ok
+test_passive_import_has_zero_network_and_synthetic_labels (test_stage1.Stage1Tests.test_passive_import_has_zero_network_and_synthetic_labels) ... ok
+test_rejects_secrets_extra_fields_and_unzoned_time (test_stage1.Stage1Tests.test_rejects_secrets_extra_fields_and_unzoned_time) ... ok
+test_shodan_is_source_observation_never_local_negotiation (test_stage1.Stage1Tests.test_shodan_is_source_observation_never_local_negotiation) ... ok
+test_sni_is_used_without_changing_loopback_target (test_stage1.Stage1Tests.test_sni_is_used_without_changing_loopback_target) ... ok
+test_untrusted_ca_fails_without_unverified_retry (test_stage1.Stage1Tests.test_untrusted_ca_fails_without_unverified_retry) ... ok
+test_valid_tls_separates_trust_name_key_and_issuer_signature (test_stage1.Stage1Tests.test_valid_tls_separates_trust_name_key_and_issuer_signature) ... ok
+test_wrong_name_is_failure_with_trusted_chain (test_stage1.Stage1Tests.test_wrong_name_is_failure_with_trusted_chain) ... ok
+test_busy_panel_rejects_second_action (test_stage2.PanelTests.test_busy_panel_rejects_second_action) ... ok
+test_dashboard_has_protocol_cards_no_automatic_inspection_and_security_headers (test_stage2.PanelTests.test_dashboard_has_protocol_cards_no_automatic_inspection_and_security_headers) ... ok
+test_host_origin_csrf_and_cross_site_actions_are_rejected (test_stage2.PanelTests.test_host_origin_csrf_and_cross_site_actions_are_rejected) ... ok
+test_import_then_render_and_export_escape_html_without_inspection (test_stage2.PanelTests.test_import_then_render_and_export_escape_html_without_inspection) ... ok
+test_inspect_uses_shared_engine_and_history_for_one_service (test_stage2.PanelTests.test_inspect_uses_shared_engine_and_history_for_one_service) ... ok
+test_manual_capture_is_passive (test_stage2.PanelTests.test_manual_capture_is_passive) ... ok
+test_reject_external_panel_bind_before_creating_socket (test_stage2.PanelTests.test_reject_external_panel_bind_before_creating_socket) ... ok
+test_single_configured_service_only_and_get_cannot_inspect (test_stage2.PanelTests.test_single_configured_service_only_and_get_cannot_inspect) ... ok
+test_ftp_only_reads_multiline_greeting (test_stage2.ProtocolTests.test_ftp_only_reads_multiline_greeting) ... ok
+test_ftps_only_auth_tls_control_without_login_or_data_commands (test_stage2.ProtocolTests.test_ftps_only_auth_tls_control_without_login_or_data_commands) ... ok
+test_ftps_rejected_auth_does_not_start_tls (test_stage2.ProtocolTests.test_ftps_rejected_auth_does_not_start_tls) ... ok
+test_ftps_untrusted_chain_has_no_insecure_retry (test_stage2.ProtocolTests.test_ftps_untrusted_chain_has_no_insecure_retry) ... ok
+test_ftps_wrong_name_is_failed_and_control_only (test_stage2.ProtocolTests.test_ftps_wrong_name_is_failed_and_control_only) ... ok
+test_ssh_banner_alone_does_not_prove_negotiation (test_stage2.ProtocolTests.test_ssh_banner_alone_does_not_prove_negotiation) ... ok
+test_ssh_gets_host_key_and_banner_without_authentication_or_channels (test_stage2.ProtocolTests.test_ssh_gets_host_key_and_banner_without_authentication_or_channels) ... ok
+test_cli_history_and_exports_do_not_contact_inventory (test_stage2.StorageAndExportTests.test_cli_history_and_exports_do_not_contact_inventory) ... ok
+test_csv_neutralizes_formulas_after_controls_and_unicode_whitespace (test_stage2.StorageAndExportTests.test_csv_neutralizes_formulas_after_controls_and_unicode_whitespace) ... ok
+test_history_insert_is_atomic (test_stage2.StorageAndExportTests.test_history_insert_is_atomic) ... ok
+test_history_roundtrip_is_local_and_keeps_source_evidence (test_stage2.StorageAndExportTests.test_history_roundtrip_is_local_and_keeps_source_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 10.340s
+
+OK

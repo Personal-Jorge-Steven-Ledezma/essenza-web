@@ -1,0 +1,23 @@
+{
+  "services": {
+    "http-local": {"ip": "127.0.0.1", "port": 8080, "protocol": "http"},
+    "ssh-local": {"ip": "127.0.0.1", "port": 2222, "protocol": "ssh"},
+    "ftp-local": {"ip": "127.0.0.1", "port": 2121, "protocol": "ftp"},
+    "ftps-local": {
+      "ip": "127.0.0.1", "port": 2122, "protocol": "ftps",
+      "expected_name": "lab.test", "ca_file": "../lab/ca.pem"
+    },
+    "https-local": {
+      "ip": "127.0.0.1", "port": 8443, "protocol": "https",
+      "expected_name": "lab.test", "ca_file": "../lab/ca.pem"
+    },
+    "https-wrong-name": {
+      "ip": "127.0.0.1", "port": 8443, "protocol": "https",
+      "expected_name": "otro.test", "ca_file": "../lab/ca.pem"
+    },
+    "https-untrusted": {
+      "ip": "127.0.0.1", "port": 8443, "protocol": "https",
+      "expected_name": "lab.test", "ca_file": "../lab/other-ca.pem"
+    }
+  }
+}

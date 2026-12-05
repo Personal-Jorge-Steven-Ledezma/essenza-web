@@ -1,0 +1,706 @@
+{
+  "records": [
+    {
+      "url": "https://www.avvillas.com.co/",
+      "name": "www.avvillas.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.ban100.com.co/",
+      "name": "www.ban100.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bancamia.com.co/",
+      "name": "www.bancamia.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bancoagrario.gov.co/",
+      "name": "www.bancoagrario.gov.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bancocajasocial.com/",
+      "name": "www.bancocajasocial.com",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://bancocontactar.com/",
+      "name": "bancocontactar.com",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bancodebogota.com/",
+      "name": "www.bancodebogota.com",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://portalpublico.bancodeoccidente.com.co/",
+      "name": "portalpublico.bancodeoccidente.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bancofalabella.com.co/",
+      "name": "www.bancofalabella.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bancofinandina.com/",
+      "name": "www.bancofinandina.com",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bancolombia.com/",
+      "name": "www.bancolombia.com",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bancoomeva.com.co/",
+      "name": "www.bancoomeva.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bancopichincha.com.co/",
+      "name": "www.bancopichincha.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bancopopular.com.co/",
+      "name": "www.bancopopular.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://bancoserfinanza.com/",
+      "name": "bancoserfinanza.com",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bancounion.com/",
+      "name": "www.bancounion.com",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bancow.com.co/",
+      "name": "www.bancow.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.bbva.com.co/",
+      "name": "www.bbva.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.btgpactual.com.co/",
+      "name": "www.btgpactual.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.citigroup.com/",
+      "name": "www.citigroup.com",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.coopcentral.com.co/",
+      "name": "www.coopcentral.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.davibank.com/",
+      "name": "www.davibank.com",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.davivienda.com/",
+      "name": "www.davivienda.com",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.gnbsudameris.com.co/",
+      "name": "www.gnbsudameris.com.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://banco.itau.co/",
+      "name": "banco.itau.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.jpmorgan.com/",
+      "name": "www.jpmorgan.com",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.autonoma.edu.co/",
+      "name": "www.autonoma.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.ces.edu.co/",
+      "name": "www.ces.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.cuc.edu.co/",
+      "name": "www.cuc.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.eafit.edu.co/",
+      "name": "www.eafit.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://ecciold.ecci.edu.co/",
+      "name": "ecciold.ecci.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://repository.eia.edu.co/",
+      "name": "repository.eia.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.escuelaing.edu.co/",
+      "name": "www.escuelaing.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.escuelanaval.edu.co/",
+      "name": "www.escuelanaval.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://virtual.fuac.edu.co/",
+      "name": "virtual.fuac.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.fucsalud.edu.co/",
+      "name": "www.fucsalud.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.icesi.edu.co/",
+      "name": "www.icesi.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.javeriana.edu.co/",
+      "name": "www.javeriana.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://lasalle.edu.co/",
+      "name": "lasalle.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://policia.edu.co/",
+      "name": "policia.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.uac.edu.co/",
+      "name": "www.uac.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://uaiinpebi-cric.edu.co/",
+      "name": "uaiinpebi-cric.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.uamerica.edu.co/",
+      "name": "www.uamerica.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.uan.edu.co/",
+      "name": "www.uan.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.uao.edu.co/",
+      "name": "www.uao.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.ucaldas.edu.co/",
+      "name": "www.ucaldas.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.ucatolica.edu.co/",
+      "name": "www.ucatolica.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.ucatolicaluisamigo.edu.co/",
+      "name": "www.ucatolicaluisamigo.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.ucc.edu.co/",
+      "name": "www.ucc.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.ucentral.edu.co/",
+      "name": "www.ucentral.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.ucm.edu.co/",
+      "name": "www.ucm.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://uco.edu.co/",
+      "name": "uco.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.ucp.edu.co/",
+      "name": "www.ucp.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    },
+    {
+      "url": "https://www.ucundinamarca.edu.co/",
+      "name": "www.ucundinamarca.edu.co",
+      "ip": null,
+      "port": 443,
+      "protocol": "https",
+      "observed_at": null,
+      "source": {
+        "kind": "manual",
+        "label": "Listado de URL proporcionado por el usuario; sin consulta, resolución DNS ni verificación del servicio o de la entidad."
+      },
+      "observations": {}
+    }
+  ]
+}

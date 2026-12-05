@@ -1,0 +1,23 @@
+{
+  "records": [
+    {
+      "url": "https://example.invalid:443/", "name": "Ejemplo educativo externo ficticio",
+      "ip": "192.0.2.10", "port": 443, "protocol": "https",
+      "observed_at": "2026-12-05T10:00:00-05:00",
+      "source": {"kind": "synthetic", "label": "Datos inventados; no es una consulta Shodan"},
+      "observations": {
+        "tls_version": "TLSv1.3", "cipher_suite": "TLS_AES_256_GCM_SHA384",
+        "key_exchange_group": "X25519MLKEM768",
+        "certificate_public_key_type": "RSA", "certificate_public_key_bits": 2048,
+        "certificate_signature_oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "url": "http://example.invalid:80/", "name": "Redirección ficticia",
+      "ip": "192.0.2.11", "port": 80, "protocol": "http",
+      "observed_at": "2026-12-05T15:00:00Z",
+      "source": {"kind": "synthetic", "label": "HTTP inventado"},
+      "observations": {"http_status": 302, "http_location": "https://example.invalid/"}
+    }
+  ]
+}

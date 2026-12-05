@@ -1,0 +1,23 @@
+{
+  "generated_at_utc_local_clock": "2026-12-05T14:46:26.410278Z",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "ssl_backend": "OpenSSL 3.0.13 30 Jan 2024",
+  "dependencies": {
+    "cryptography": "51.0.1",
+    "service-identity": "26.1.0",
+    "jsonschema": "4.26.0"
+  },
+  "description": "Conexiones reales solo a loopback con PKI sint\u00e9tica; inventario importado sint\u00e9tico.",
+  "expected_status_order": [
+    "completo",
+    "completo",
+    "fallido",
+    "fallido",
+    "completo",
+    "completo",
+    "completo"
+  ],
+  "windows": "pendiente de probar",
+  "timestamp_validation": "no implementada"
+}
