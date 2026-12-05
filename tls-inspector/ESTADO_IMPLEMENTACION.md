@@ -1,4 +1,6 @@
-# Estado de la implementación · TLS Inspector 1.7.1
+# Estado de la implementación · TLS Inspector 1.7.2
+
+Actualización visual 1.7.2: cabecera y pestañas por tareas, formulario central de laboratorio, operador opcional con procedencia manual, preferencias de descarga recordadas, vistas de resultados y guías con el mismo tema, diseño adaptable y navegación de teclado. Pasaron 68 pruebas locales y la revisión con Chromium headless en escritorio/móvil emulado; registros y capturas en `evidence/ui-reference-*`. No se añadieron destinos externos al laboratorio. Los resultados de CI citados debajo para `e3f2723` corresponden a la base 1.7.1; no deben atribuirse automáticamente a esta actualización.
 
 Entrega local del 5 de diciembre de 2026. Este estado sustituye las filas de trabajo pendiente de la revisión inicial de `PLAN_IMPLEMENTACION.md`; aquel documento se conserva como trazabilidad de la priorización. Implementar una función no equivale a validar todas las plataformas ni a cumplir literalmente los criterios incompatibles del documento original.
 

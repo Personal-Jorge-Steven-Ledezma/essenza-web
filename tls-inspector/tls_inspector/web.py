@@ -49,64 +49,8 @@ def evidence_html(reports):
 
 
 def render_page(services, history, token, runtime=None):
-    results = history.list(limit=200)
-    inventory = history.list(mode="passive", limit=200)
-    csrf = f'<input type="hidden" name="csrf" value="{esc(token)}">'
-    cards = []
-    for protocol in PROTOCOLS:
-        actions = []
-        for service_id, service in services.items():
-            if service["protocol"] == protocol:
-                address = service["ip"]
-                if ":" in address:
-                    address = f"[{address}]"
-                actions.append(f'''<form action="/inspect" method="post">{csrf}
-                  <input type="hidden" name="service_id" value="{esc(service_id)}">
-                  <p><strong>{esc(service_id)}</strong><br><span>{esc(address)}:{service['port']}</span></p>
-                  <button type="submit">Inspeccionar este servicio</button></form>''')
-        latest = next((r for r in results if r["mode"] == "lab" and r["target"].get("protocol") == protocol), None)
-        status = f"Última inspección: {esc(latest['status'])}" if latest else "Sin inspección local"
-        detail = {"http": "Respuesta y Location, sin seguir redirecciones.",
-                  "https": "TLS, certificado, confianza y nombre por separado.",
-                  "ssh": "Transporte y clave de host, sin autenticar.",
-                  "ftp": "Solo saludo, sin iniciar sesión.",
-                  "ftps": "AUTH TLS y canal de control; datos no observados.",
-                  "smtp": "STARTTLS de correo; no envía mensajes ni credenciales.",
-                  "imap": "STARTTLS de acceso al correo; sin autenticación."}[protocol]
-        from .about import GLOSSARY
-        detail = GLOSSARY[protocol.upper()] + ". " + detail
-        cards.append(f'<article class="card"><h3>{protocol.upper()}</h3><p>{detail}</p><p class="muted">{status}</p>{"".join(actions) or "<p>No hay un servicio permitido en la configuración.</p>"}</article>')
-    page = f'''<!doctype html><html lang="es"><head><meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1"><title>TLS Inspector {__version__} · Laboratorio</title>
-      <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head><body>
-      <header><div><p class="eyebrow">EDICIÓN EDUCATIVA · EVIDENCIA LOCAL</p><h1>TLS Inspector <span>{__version__}</span></h1>
-      <p>Inventario criptográfico defensivo en tu equipo.</p></div><span class="local">Solo loopback</span></header>
-      <nav aria-label="Secciones"><a href="#laboratorio">Laboratorio</a><a href="#inventario">Inventario pasivo</a>
-      <a href="#historial">Historial</a><a href="/export.json">Exportar JSON</a><a href="/export.csv">Exportar CSV</a></nav>
-      <main><section id="laboratorio"><div class="section-heading"><h2>Servicios del laboratorio</h2><span>Una conexión manual por vez</span></div>
-      <p>Elige un servicio permitido. El nombre esperado de TLS no cambia la IP de conexión. Las URL importadas son datos.</p>
-      <div class="cards">{"".join(cards)}</div></section>
-      <section id="inventario"><h2>Inventario pasivo</h2><p>Registrar e importar no genera tráfico. Shodan se conserva como observación de la fuente.</p>
-      <div class="forms"><form action="/import" method="post" class="card">{csrf}<h3>Importar JSON local</h3>
-      <label for="local-file">Leer archivo en este navegador</label><input id="local-file" type="file" accept=".json,application/json">
-      <label for="document">Contenido según inventory.schema.json</label><textarea id="document" name="document" rows="10" required maxlength="1900000" spellcheck="false"></textarea>
-      <p id="file-message" role="status" class="muted">El archivo se importa al pulsar el botón.</p><button type="submit">Importar sin conexión</button></form>
-      <form action="/add" method="post" class="card">{csrf}<h3>Captura manual</h3>
-      <label>Nombre<input name="name" required maxlength="255"></label>
-      <label>URL sin credenciales ni consultas<input name="url" required maxlength="2048" placeholder="ssh://example.invalid:22/"></label>
-      <div class="pair"><label>IP observada<input name="ip" required maxlength="45"></label><label>Puerto<input name="port" type="number" min="1" max="65535" required></label></div>
-      <label>Protocolo<select name="protocol">{"".join(f'<option value="{p}">{p.upper()}</option>' for p in PROTOCOLS)}</select></label>
-      <label>Fecha de observación con zona<input name="observed_at" placeholder="2026-12-05T15:00:00Z" required></label>
-      <label>Fuente<select name="source_kind"><option value="synthetic">Sintética</option><option value="manual">Manual</option><option value="shodan">Shodan (copia manual)</option></select></label>
-      <label>Descripción de la fuente<input name="source_label" required maxlength="500"></label>
-      <label>Banner observado, sin secretos<textarea name="banner" rows="2" maxlength="2000"></textarea></label>
-      <button type="submit">Guardar observación pasiva</button></form></div>
-      <h3>Registros pasivos recientes</h3>{evidence_html(inventory)}</section>
-      <section id="historial"><div class="section-heading"><h2>Historial local</h2><span>Hasta 200 registros recientes</span></div>
-      <p>Las exportaciones incluyen todo el historial. Las horas son del reloj local expresadas en UTC, sin sello validado.</p>{evidence_html(results)}</section>
-      </main><footer>Sin puntajes ni certificaciones. «No observado» conserva la falta de evidencia. PQC y ampliaciones: etapa 3 pendiente.</footer></body></html>'''
-    from .pages import enhance_page
-    return enhance_page(page, history, token, services, runtime)
+    from .pages import render_dashboard
+    return render_dashboard(services, history, token, runtime, evidence_html)
 
 
 class PanelHandler(BaseHTTPRequestHandler):
@@ -229,7 +173,12 @@ class PanelHandler(BaseHTTPRequestHandler):
     def handle_tool(self, form):
         from .bundles import make_zip, verify_zip, CATEGORIES
         from .comparison import compare
-        if self.path == "/bundle":
+        if self.path == "/preferences":
+            if set(form) - {"category_" + c for c in CATEGORIES} or any(value != "1" for value in form.values()):
+                raise ValueError("Preferencias inválidas.")
+            self.server.history.preference([c for c in CATEGORIES if form.get("category_" + c) == "1"])
+            self.send_body(303, "", location="/#configuracion")
+        elif self.path == "/bundle":
             if set(form) - ({"report_id"} | {"category_" + c for c in CATEGORIES}):
                 raise ValueError("Categoría no permitida.")
             chosen = [c for c in CATEGORIES if form.get("category_" + c) == "1"]
@@ -265,13 +214,30 @@ class PanelHandler(BaseHTTPRequestHandler):
         return True
 
     def result_page(self, title, data):
-        self.send_body(200, f'<!doctype html><html lang="es"><meta charset="utf-8"><title>{esc(title)}</title><h1>{esc(title)}</h1><pre>{esc(export_json(data))}</pre><a href="/">Volver al panel</a></html>')
+        back = "historial" if self.path == "/verify-zip" else "comparar"
+        self.send_body(200, f'<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} · TLS Inspector {__version__}</title><link rel="stylesheet" href="/style.css"></head><body><main class="result-page"><p class="eyebrow">TLS INSPECTOR {__version__} · EVIDENCIA LOCAL</p><h1>{esc(title)}</h1><div class="card"><pre>{esc(export_json(data))}</pre></div><a class="button secondary" href="/#{back}">Volver al panel</a></main></body></html>')
 
     def run_action(self, form):
         if self.path == "/inspect":
-            if set(form) != {"service_id"} or form["service_id"] not in self.server.services:
+            from .bundles import CATEGORIES
+            allowed = {"service_id", "operator", "export_preferences"} | {"category_" + c for c in CATEGORIES}
+            if set(form) - allowed or form.get("service_id") not in self.server.services:
                 raise ValueError("Selecciona un único servicio permitido.")
-            return [inspect(self.server.services[form["service_id"]], runtime=self.server.runtime)]
+            operator = form.get("operator", "").strip()
+            if len(operator) > 80 or any(ord(c) < 32 or ord(c) == 127 for c in operator):
+                raise ValueError("Operador inválido (máximo 80 caracteres, sin controles).")
+            if "export_preferences" in form and form["export_preferences"] != "1":
+                raise ValueError("Marcador de preferencias inválido.")
+            if "export_preferences" in form or any(key.startswith("category_") for key in form):
+                if any(form[key] != "1" for key in form if key.startswith("category_")):
+                    raise ValueError("Preferencia de exportación inválida.")
+                self.server.history.preference([c for c in CATEGORIES if form.get("category_" + c) == "1"])
+            result = inspect(self.server.services[form["service_id"]], runtime=self.server.runtime)
+            if operator:
+                from .model import observe
+                observe(result, "operator", operator, "observado por la fuente", "Identificador declarado por el usuario; no autenticación de identidad")
+                result["observations"]["operator"]["source"] = {"kind": "manual", "label": "Operador declarado en el panel"}
+            return [result]
         if self.path == "/scenario":
             from .pqc import import_pqc, scenario
             if set(form) != {"profile"}:

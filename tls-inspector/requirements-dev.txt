@@ -1,0 +1,4 @@
+# Solo para revisión opcional en navegador; no es necesario para ejecutar el panel.
+-r requirements.txt
+playwright==1.65.0
+greenlet==3.5.6

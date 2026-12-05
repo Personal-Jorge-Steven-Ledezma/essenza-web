@@ -1,0 +1,22 @@
+{
+  "version": "1.7.2",
+  "browser": "Chromium headless 158 / Playwright 1.65.0",
+  "desktop_viewport": [
+    1440,
+    1080
+  ],
+  "mobile_viewport": [
+    390,
+    844
+  ],
+  "tabs": 7,
+  "keyboard_navigation": "passed",
+  "single_visible_panel": "passed",
+  "target_selection": "passed; no inspection submitted",
+  "hash_navigation": "passed",
+  "horizontal_overflow": "absent",
+  "browser_errors": [],
+  "external_requests": [],
+  "screenshots": "reports/ui-reference/desktop.png and mobile.png",
+  "scope": "Read-only browser QA; no target connections, history or preferences modified."
+}

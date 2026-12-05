@@ -291,6 +291,59 @@ class PanelHistoryTests(unittest.TestCase):
         with self.assertRaises(OSError):
             make_panel(self.config, self.directory/"other.sqlite3", port=self.panel.server_port)
 
+    def test_tabbed_form_keeps_destination_fields_readonly(self):
+        from html.parser import HTMLParser
+        class Tags(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.tags = []
+            def handle_starttag(self, tag, attrs):
+                self.tags.append((tag, dict(attrs)))
+        with patch("tls_inspector.web.inspect", side_effect=AssertionError("Inspección automática")):
+            status, content, _ = self.req("GET", "/")
+        parser = Tags()
+        parser.feed(content.decode())
+        self.assertEqual(status, 200)
+        tabs = [attrs for tag, attrs in parser.tags if attrs.get("role") == "tab"]
+        panels = [attrs["id"] for tag, attrs in parser.tags if attrs.get("role") == "tabpanel"]
+        self.assertEqual(len(tabs), 7)
+        self.assertEqual({tab["aria-controls"] for tab in tabs}, set(panels))
+        for identifier in ("scan-target", "scan-protocol", "scan-port", "scan-sni"):
+            field = next(attrs for tag, attrs in parser.tags if attrs.get("id") == identifier)
+            self.assertIn("readonly", field)
+            self.assertNotIn("name", field)
+
+    def test_operator_and_export_choices_persist_without_changing_destination(self):
+        with fixtures.running(LabService("ftp", 0)) as ftp:
+            self.panel.services["ftp"]["port"] = ftp.server_address[1]
+            status, _, _ = self.req("POST", "/inspect", {"service_id": "ftp", "operator": "Ana <docente>", "export_preferences": "1", "category_json": "1"})
+        self.assertEqual(status, 303)
+        record = self.panel.history.list()[0]
+        self.assertEqual(record["observations"]["operator"]["value"], "Ana <docente>")
+        self.assertEqual(record["observations"]["operator"]["source"]["kind"], "manual")
+        self.assertEqual(self.panel.history.preference(), ["json"])
+        self.assertEqual(record["target"]["ip"], "127.0.0.1")
+        self.assertEqual(ftp.actions, [])
+        page = self.req("GET", "/")[1].decode()
+        self.assertIn("&lt;docente&gt;", page)
+
+    def test_invalid_inspection_metadata_and_export_selection_do_not_connect(self):
+        with patch("tls_inspector.web.inspect", side_effect=AssertionError("Tráfico")):
+            for fields in ({"service_id": "ftp", "target": "https://example.invalid"},
+                           {"service_id": "ftp", "operator": "x" * 81},
+                           {"service_id": "ftp", "operator": "Ana\nDocente"},
+                           {"service_id": "ftp", "export_preferences": "1"},
+                           {"service_id": "ftp", "category_json": "invalid"}):
+                with self.subTest(fields=list(fields)):
+                    self.assertEqual(self.req("POST", "/inspect", fields)[0], 400)
+
+    def test_preferences_action_changes_exports_without_inspection(self):
+        with patch("tls_inspector.web.inspect", side_effect=AssertionError("Tráfico")):
+            status, _, headers = self.req("POST", "/preferences", {"category_json": "1", "category_certificate": "1"})
+        self.assertEqual(status, 303)
+        self.assertEqual(headers["Location"], "/#configuracion")
+        self.assertEqual(set(self.panel.history.preference()), {"json", "certificate"})
+
 
 class LifecycleAndInstallerTests(unittest.TestCase):
     def test_deadline_closes_owned_socket(self):

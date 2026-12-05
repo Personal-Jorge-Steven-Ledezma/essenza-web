@@ -1,4 +1,10 @@
-# TLS Inspector 1.7.1 · Edición educativa
+# TLS Inspector 1.7.2 · Edición educativa
+
+**Interfaz 1.7.2:** el panel se reorganizó a partir de la captura visual aportada por el usuario, con cabecera compacta, tema verde oscuro, siete pestañas y formulario de inspección central. La selección de objetivo sigue limitada a servicios de loopback configurados; el inventario pasivo conserva las URL externas. El operador opcional se registra como dato declarado y las categorías elegidas se usan para la próxima descarga, sin eliminar datos del historial.
+
+Se aprobaron **68 pruebas locales** y una revisión con Chromium headless en escritorio (1440×1080) y móvil emulado (390×844): navegación por pestañas/teclado, enlaces con fragmento, selección de servicio, ausencia de desbordamiento horizontal y ninguna petición externa. Evidencia: [resultado del navegador](evidence/ui-reference-browser.json), [captura de escritorio](evidence/ui-reference-desktop.png), [captura móvil](evidence/ui-reference-mobile.png) y `evidence/ui-reference-tests.txt`. La revisión no sustituye pruebas manuales en un móvil real ni acredita por sí sola accesibilidad completa.
+
+Para repetir la comprobación visual, con el panel y `examples/config.json` en `127.0.0.1:8766`, instala las herramientas opcionales de `requirements-dev.txt`, ejecuta `python -m playwright install chromium --only-shell` y luego `python scripts/check_ui_browser.py`. El script no envía inspecciones, no cambia preferencias y bloquea peticiones fuera del panel local. En este entorno se usó Node 20 instalado mediante `PLAYWRIGHT_NODEJS_PATH=/usr/bin/node`; Playwright y Chromium de prueba se prepararon en `/tmp`, separados del entorno de ejecución de la aplicación.
 
 **Actualización de historias de usuario:** ya están disponibles Acerca de, cierre controlado, laboratorios gestionados, ZIP con manifiesto verificable, comparación, CBOM CycloneDX 1.6, escenarios PQC sintéticos, lectores locales de evidencia y correo STARTTLS. Consulta [Estado de implementación y comandos nuevos](ESTADO_IMPLEMENTACION.md) para distinguir lo implementado de las verificaciones pendientes. El resto de este README conserva la guía de las primeras etapas; el estado nuevo prevalece para funciones ampliadas.
 
