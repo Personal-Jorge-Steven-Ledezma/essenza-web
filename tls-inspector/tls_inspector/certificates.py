@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from cryptography import x509
 from cryptography.exceptions import UnsupportedAlgorithm
 from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa, ec, ed25519, ed448
 from service_identity.cryptography import verify_certificate_hostname, verify_certificate_ip_address
 from service_identity.exceptions import CertificateError, VerificationError
@@ -70,6 +71,8 @@ def add_certificate(result, cert):
     from .model import observe
     details = certificate_details(cert)
     observe(result, "certificate", details, "observado", "X.509 recibido; PyCA cryptography")
+    observe(result, "certificate_pem", cert.public_bytes(serialization.Encoding.PEM).decode("ascii"),
+            "observado", "Certificado público recibido o leído; sin clave privada")
     observe(result, "certificate_signature", details["signature"], "observado", "OID del certificado del emisor")
     if details["public_key"]["type"] in {"RSA", "EC", "Ed25519", "Ed448", "DSA"}:
         result["interpretation"]["authentication"] = "clásico (clave del certificado); firma del saludo no observada"

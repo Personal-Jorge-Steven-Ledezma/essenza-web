@@ -1,5 +1,13 @@
 # Evidencia de las etapas 1 y 2
 
+## Actualización 1.7.1 · Historias implementadas y despliegue local
+
+La suite actual contiene **64 pruebas aprobadas**; ejecución registrada en `user-stories-tests.txt`. Incluye los casos anteriores y las nuevas funciones de paquetes, comparación, CBOM, ciclo de vida, correo STARTTLS, escenarios PQC y lectores de archivos locales. `pip check` no encontró inconsistencias. La sintaxis del JavaScript se comprobó con `node --check`. Los conteos de las secciones posteriores corresponden a ejecuciones históricas anteriores.
+
+`user-stories-deployment.json` registra la comprobación HTTP real del panel 1.7.1 en `127.0.0.1:8766`: Acerca de y versión coincidentes, 54 entradas conservadas y pendientes, CBOM validado con el esquema oficial local y descarga de una sesión ZIP con manifiesto correcto. No se contactaron las URL del inventario. El ZIP de muestra y el respaldo previo de SQLite permanecen en `reports/`, ignorado por Git.
+
+El cierre se probó en una instancia temporal: liberó el puerto y conservó vivo un servicio ajeno. La instancia desplegada queda activa para el usuario. Los instaladores se probaron en su fase de copia/migración a una carpeta temporal; los accesos nativos y la instalación completa Windows/macOS no se ejecutaron. La revisión visual en navegador también está pendiente. Consulta `../ESTADO_IMPLEMENTACION.md` para la cobertura y las limitaciones por historia.
+
 ## Actualización: listado pasivo del usuario
 
 Las **37 pruebas actuales** pasaron; ejecución registrada en `pending-inventory-tests.txt`. Las seis nuevas comprueban conservación de las 54 URL, importación con sockets/DNS bloqueados, ausencia de una fecha de medición inventada, rechazo de observaciones sin fecha, persistencia/presentación de registros pendientes y evidencia fechada de fuente con IP desconocida.

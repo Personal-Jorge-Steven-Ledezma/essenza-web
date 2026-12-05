@@ -32,6 +32,9 @@ class ServiceHandler(socketserver.BaseRequestHandler):
     def handle(self):
         self.request.settimeout(4)
         protocol = self.server.protocol
+        if protocol in ("smtp", "imap"):
+            self.handle_mail(protocol)
+            return
         if protocol == "ssh":
             transport = paramiko.Transport(self.request)
             transport.set_log_channel("tls_inspector.ssh")
@@ -73,18 +76,56 @@ class ServiceHandler(socketserver.BaseRequestHandler):
             pass
 
 
+    def handle_mail(self, protocol):
+        sock = self.request
+        secured = None
+        sock.sendall(b"220 lab.test SMTP educativo\r\n" if protocol == "smtp" else b"* OK IMAP educativo\r\n")
+        stream = sock.makefile("rb")
+        try:
+            for _ in range(5):
+                line = stream.readline(8193)
+                if not line:
+                    break
+                command = line.decode("ascii", "replace").strip()
+                self.server.actions.append(command)
+                if protocol == "smtp" and command.upper().startswith("EHLO "):
+                    sock.sendall(b"250-lab.test\r\n250 STARTTLS\r\n")
+                elif protocol == "smtp" and command == "STARTTLS":
+                    sock.sendall(b"220 Iniciar TLS\r\n")
+                    stream.close()
+                    secured = sock = self.server.tls_context.wrap_socket(sock, server_side=True)
+                    stream = sock.makefile("rb")
+                elif protocol == "imap" and command.upper().endswith(" CAPABILITY"):
+                    tag = command.split()[0].encode("ascii")
+                    sock.sendall(b"* CAPABILITY IMAP4rev1 STARTTLS\r\n" + tag + b" OK Capability\r\n")
+                elif protocol == "imap" and command.upper().endswith(" STARTTLS"):
+                    tag = command.split()[0].encode("ascii")
+                    sock.sendall(tag + b" OK Iniciar TLS\r\n")
+                    stream.close()
+                    secured = sock = self.server.tls_context.wrap_socket(sock, server_side=True)
+                    stream = sock.makefile("rb")
+                else:
+                    break
+        except (OSError, ssl.SSLError):
+            pass
+        finally:
+            stream.close()
+            if secured:
+                secured.close()
+
+
 class LabService(socketserver.ThreadingTCPServer):
     allow_reuse_address = True
     daemon_threads = True
 
     def __init__(self, protocol, port, directory=None, key_type="rsa"):
-        if protocol not in ("ssh", "ssh-banner", "ftp", "ftps"):
+        if protocol not in ("ssh", "ssh-banner", "ftp", "ftps", "smtp", "imap"):
             raise ValueError("Servicio de práctica inválido.")
         self.protocol, self.actions = protocol, []
         self.stopping = threading.Event()
         if protocol == "ssh":
             self.host_key = paramiko.RSAKey.generate(2048)
-        if protocol == "ftps":
+        if protocol in ("ftps", "smtp", "imap"):
             from pathlib import Path
             self.tls_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             self.tls_context.load_cert_chain(str(Path(directory) / f"{key_type}.pem"),

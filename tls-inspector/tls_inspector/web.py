@@ -6,6 +6,8 @@ import secrets
 import socket
 import sqlite3
 import threading
+import os
+import base64
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs
@@ -16,9 +18,11 @@ from .engine import inspect, load_services
 from .exporting import export_csv, export_json
 from .passive import import_records
 from .storage import History
+from . import __version__
+from .runtime import Runtime
 
 ASSETS = Path(__file__).with_name("assets")
-PROTOCOLS = ("http", "https", "ssh", "ftp", "ftps")
+PROTOCOLS = ("http", "https", "ssh", "ftp", "ftps", "smtp", "imap")
 
 
 def esc(value):
@@ -43,7 +47,7 @@ def evidence_html(reports):
     return "".join(rows)
 
 
-def render_page(services, history, token):
+def render_page(services, history, token, runtime=None):
     results = history.list(limit=200)
     inventory = history.list(mode="passive", limit=200)
     csrf = f'<input type="hidden" name="csrf" value="{esc(token)}">'
@@ -65,12 +69,16 @@ def render_page(services, history, token):
                   "https": "TLS, certificado, confianza y nombre por separado.",
                   "ssh": "Transporte y clave de host, sin autenticar.",
                   "ftp": "Solo saludo, sin iniciar sesión.",
-                  "ftps": "AUTH TLS y canal de control; datos no observados."}[protocol]
+                  "ftps": "AUTH TLS y canal de control; datos no observados.",
+                  "smtp": "STARTTLS de correo; no envía mensajes ni credenciales.",
+                  "imap": "STARTTLS de acceso al correo; sin autenticación."}[protocol]
+        from .about import GLOSSARY
+        detail = GLOSSARY[protocol.upper()] + ". " + detail
         cards.append(f'<article class="card"><h3>{protocol.upper()}</h3><p>{detail}</p><p class="muted">{status}</p>{"".join(actions) or "<p>No hay un servicio permitido en la configuración.</p>"}</article>')
-    return f'''<!doctype html><html lang="es"><head><meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1"><title>TLS Inspector 1.7 · Laboratorio</title>
+    page = f'''<!doctype html><html lang="es"><head><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1"><title>TLS Inspector {__version__} · Laboratorio</title>
       <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head><body>
-      <header><div><p class="eyebrow">EDICIÓN EDUCATIVA · ETAPAS 1 Y 2</p><h1>TLS Inspector <span>1.7</span></h1>
+      <header><div><p class="eyebrow">EDICIÓN EDUCATIVA · EVIDENCIA LOCAL</p><h1>TLS Inspector <span>{__version__}</span></h1>
       <p>Inventario criptográfico defensivo en tu equipo.</p></div><span class="local">Solo loopback</span></header>
       <nav aria-label="Secciones"><a href="#laboratorio">Laboratorio</a><a href="#inventario">Inventario pasivo</a>
       <a href="#historial">Historial</a><a href="/export.json">Exportar JSON</a><a href="/export.csv">Exportar CSV</a></nav>
@@ -96,10 +104,12 @@ def render_page(services, history, token):
       <section id="historial"><div class="section-heading"><h2>Historial local</h2><span>Hasta 200 registros recientes</span></div>
       <p>Las exportaciones incluyen todo el historial. Las horas son del reloj local expresadas en UTC, sin sello validado.</p>{evidence_html(results)}</section>
       </main><footer>Sin puntajes ni certificaciones. «No observado» conserva la falta de evidencia. PQC y ampliaciones: etapa 3 pendiente.</footer></body></html>'''
+    from .pages import enhance_page
+    return enhance_page(page, history, token, services, runtime)
 
 
 class PanelHandler(BaseHTTPRequestHandler):
-    server_version = "TLSInspector/1.7"
+    server_version = f"TLSInspector/{__version__}"
     sys_version = ""
 
     def setup(self):
@@ -118,7 +128,7 @@ class PanelHandler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "no-referrer")
-        self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'self'; script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; connect-src 'none'")
+        self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'self'; script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; connect-src 'self'")
         if filename:
             self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
         if location:
@@ -134,7 +144,17 @@ class PanelHandler(BaseHTTPRequestHandler):
             self.send_body(403, "Host no permitido.", "text/plain; charset=utf-8")
             return
         if self.path == "/":
-            self.send_body(200, render_page(self.server.services, self.server.history, self.server.csrf))
+            self.send_body(200, render_page(self.server.services, self.server.history, self.server.csrf, self.server.runtime))
+        elif self.path in ("/about.json", "/health"):
+            from .about import diagnostics
+            data = diagnostics(self.server.runtime) if self.path == "/about.json" else {"version": __version__, "closing": self.server.runtime.stopping.is_set()}
+            self.send_body(200, export_json(data), "application/json; charset=utf-8")
+        elif self.path == "/export.cbom.json":
+            from .cbom import make_cbom
+            self.send_body(200, export_json(make_cbom(self.server.history.list())), "application/json; charset=utf-8", "tls-inspector-cbom.json")
+        elif self.path == "/guides":
+            from .guides import guide_page
+            self.send_body(200, guide_page())
         elif self.path in ("/style.css", "/app.js"):
             name = self.path[1:]
             mime = "text/css" if name.endswith(".css") else "text/javascript"
@@ -161,8 +181,8 @@ class PanelHandler(BaseHTTPRequestHandler):
             if self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length", [])) != 1:
                 raise ValueError("Se requiere una longitud única y explícita.")
             length = int(self.headers["Content-Length"])
-            if not 0 < length <= 2_000_000:
-                raise ValueError("Solicitud demasiado grande o vacía (máximo 2 MB).")
+            if not 0 < length <= 16_000_000:
+                raise ValueError("Solicitud demasiado grande o vacía (máximo 16 MB).")
             if self.headers.get("Content-Type", "").split(";", 1)[0].strip() != "application/x-www-form-urlencoded":
                 raise ValueError("Tipo de formulario no permitido.")
             body = self.rfile.read(length)
@@ -175,10 +195,27 @@ class PanelHandler(BaseHTTPRequestHandler):
             if not hmac.compare_digest(form.pop("csrf", ""), self.server.csrf):
                 self.send_body(403, "Token de formulario inválido.", "text/plain; charset=utf-8")
                 return
+            if self.path == "/shutdown":
+                if form:
+                    raise ValueError("Formulario de cierre inválido.")
+                self.server.runtime.stopping.set()
+                self.send_body(200, '<!doctype html><html lang="es"><meta charset="utf-8"><title>Cierre solicitado</title><h1>Cierre solicitado</h1><p id="shutdown-state">Esperando a que este panel deje de responder…</p><script src="/app.js" defer></script></html>')
+                server = self.server
+                def close_owned():
+                    server.runtime.stop()
+                    server.shutdown()
+                    server.server_close()
+                threading.Thread(target=close_owned, daemon=True).start()
+                return
+            if self.server.runtime.stopping.is_set():
+                self.send_body(409, "Cierre en curso.", "text/plain; charset=utf-8")
+                return
             if not self.server.action_lock.acquire(blocking=False):
                 self.send_body(409, "Hay una acción en curso; vuelve a intentarlo al terminar.", "text/plain; charset=utf-8")
                 return
             try:
+                if self.handle_tool(form):
+                    return
                 reports = self.run_action(form)
                 self.server.history.add(reports)
             finally:
@@ -188,11 +225,67 @@ class PanelHandler(BaseHTTPRequestHandler):
             self.close_connection = True
             self.send_body(400, f"Entrada rechazada: {exc}", "text/plain; charset=utf-8")
 
+    def handle_tool(self, form):
+        from .bundles import make_zip, verify_zip, CATEGORIES
+        from .comparison import compare
+        if self.path == "/bundle":
+            if set(form) - ({"report_id"} | {"category_" + c for c in CATEGORIES}):
+                raise ValueError("Categoría no permitida.")
+            chosen = [c for c in CATEGORIES if form.get("category_" + c) == "1"]
+            self.server.history.preference(chosen)
+            record = self.server.history.get(form["report_id"])
+            self.send_body(200, make_zip([record], chosen), "application/zip", "tls-inspector-evidencia.zip")
+        elif self.path == "/compare":
+            if set(form) != {"before", "after"}:
+                raise ValueError("Selecciona dos registros.")
+            self.result_page("Comparación de evidencia", compare(self.server.history.get(form["before"]), self.server.history.get(form["after"])))
+        elif self.path == "/verify-zip":
+            if set(form) != {"data"}:
+                raise ValueError("Formulario inválido.")
+            self.result_page("Integridad del paquete", verify_zip(base64.b64decode(form["data"], validate=True)))
+        elif self.path == "/mosca":
+            from .pqc import mosca
+            if set(form) != {"x", "y", "z"}:
+                raise ValueError("Escenario inválido.")
+            self.result_page("Escenario de Mosca", mosca(form["x"], form["y"], form["z"]))
+        elif self.path == "/lab-stop":
+            if form:
+                raise ValueError("Acción inválida.")
+            self.server.runtime.stop_labs()
+            self.send_body(303, "", location="/#laboratorios-gestionados")
+        elif self.path == "/lab-start":
+            from .managed_lab import start_lab
+            if set(form) != {"service_id"}:
+                raise ValueError("Selecciona un laboratorio.")
+            start_lab(self.server.runtime, self.server.services, form["service_id"], self.server.history.path.parent)
+            self.send_body(303, "", location="/#laboratorios-gestionados")
+        else:
+            return False
+        return True
+
+    def result_page(self, title, data):
+        self.send_body(200, f'<!doctype html><html lang="es"><meta charset="utf-8"><title>{esc(title)}</title><h1>{esc(title)}</h1><pre>{esc(export_json(data))}</pre><a href="/">Volver al panel</a></html>')
+
     def run_action(self, form):
         if self.path == "/inspect":
             if set(form) != {"service_id"} or form["service_id"] not in self.server.services:
                 raise ValueError("Selecciona un único servicio permitido.")
-            return [inspect(self.server.services[form["service_id"]])]
+            return [inspect(self.server.services[form["service_id"]], runtime=self.server.runtime)]
+        if self.path == "/scenario":
+            from .pqc import import_pqc, scenario
+            if set(form) != {"profile"}:
+                raise ValueError("Perfil inválido.")
+            return [import_pqc(scenario(form["profile"]))]
+        if self.path == "/pqc-import":
+            from .pqc import import_pqc
+            if set(form) != {"document"}:
+                raise ValueError("Importación inválida.")
+            return [import_pqc(json.loads(form["document"]))]
+        if self.path == "/evidence-file":
+            from .local_evidence import read_evidence
+            if set(form) != {"data", "kind", "filename"}:
+                raise ValueError("Archivo inválido.")
+            return [read_evidence(form["kind"], base64.b64decode(form["data"], validate=True), form["filename"])]
         if self.path == "/import":
             if set(form) != {"document"}:
                 raise ValueError("Importación inválida.")
@@ -224,6 +317,14 @@ def make_panel(config, db, host="127.0.0.1", port=8765):
     class LocalServer(ThreadingHTTPServer):
         address_family = socket.AF_INET6 if host == "::1" else socket.AF_INET
         daemon_threads = True
+        # En Unix permite reinicio tras TIME_WAIT; no habilita SO_REUSEPORT ni dos listeners.
+        # Windows utiliza exclusividad explícita antes de bind.
+        allow_reuse_address = os.name != "nt"
+
+        def server_bind(self):
+            if os.name == "nt":
+                self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            super().server_bind()
     server = LocalServer((host, port), PanelHandler)
     address = f"[{host}]" if host == "::1" else host
     server.authority = f"{address}:{server.server_port}"
@@ -231,6 +332,7 @@ def make_panel(config, db, host="127.0.0.1", port=8765):
     server.services, server.history = services, history
     server.csrf = secrets.token_hex(32)
     server.action_lock = threading.Lock()
+    server.runtime = Runtime()
     return server
 
 
@@ -241,3 +343,5 @@ def serve(config, db, host, port):
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            server.runtime.stop()

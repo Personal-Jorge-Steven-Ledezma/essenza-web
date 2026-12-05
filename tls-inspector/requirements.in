@@ -2,3 +2,7 @@ cryptography==51.0.1
 service-identity==26.1.0
 jsonschema==4.26.0
 paramiko==5.1.0
+dnspython==2.9.2
+scapy==2.8.0
+pyasn1==0.6.5
+pyasn1-modules==0.4.2

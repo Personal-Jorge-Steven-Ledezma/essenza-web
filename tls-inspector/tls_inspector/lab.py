@@ -87,7 +87,7 @@ def main():
     generate = commands.add_parser("generate")
     generate.add_argument("--directory", type=Path, default=Path("lab"))
     serve = commands.add_parser("serve")
-    serve.add_argument("--protocol", choices=("http", "https", "ssh", "ftp", "ftps"), required=True)
+    serve.add_argument("--protocol", choices=("http", "https", "ssh", "ftp", "ftps", "smtp", "imap"), required=True)
     serve.add_argument("--port", type=int, required=True)
     serve.add_argument("--directory", type=Path, default=Path("lab"))
     serve.add_argument("--key-type", choices=("rsa", "ecdsa"), default="rsa")

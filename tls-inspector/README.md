@@ -1,6 +1,10 @@
-# TLS Inspector 1.7 · Edición educativa
+# TLS Inspector 1.7.1 · Edición educativa
+
+**Actualización de historias de usuario:** ya están disponibles Acerca de, cierre controlado, laboratorios gestionados, ZIP con manifiesto verificable, comparación, CBOM CycloneDX 1.6, escenarios PQC sintéticos, lectores locales de evidencia y correo STARTTLS. Consulta [Estado de implementación y comandos nuevos](ESTADO_IMPLEMENTACION.md) para distinguir lo implementado de las verificaciones pendientes. El resto de este README conserva la guía de las primeras etapas; el estado nuevo prevalece para funciones ampliadas.
 
 Entregas ejecutables: **etapas 1 y 2**, consola en español, panel local, inventario pasivo, HTTP/HTTPS/SSH/FTP/FTPS de laboratorio, certificados públicos, historial SQLite y exportación JSON/CSV. Implementación independiente desde cero. No necesita código ni instalador del profesor. No es una certificación de seguridad ni una herramienta de evaluación de vulnerabilidades.
+
+La revisión de las diez historias del documento del usuario, su estado real y el orden propuesto de desarrollo están en [Plan de implementación](PLAN_IMPLEMENTACION.md). Ese plan describe trabajo pendiente; no amplía los destinos permitidos ni acredita funciones aún no desarrolladas.
 
 ## Arquitectura y límites
 

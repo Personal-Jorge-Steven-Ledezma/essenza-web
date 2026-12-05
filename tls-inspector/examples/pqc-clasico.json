@@ -1,0 +1,31 @@
+{
+  "record": {
+    "url": "https://lab.test:9601/",
+    "name": "Demostración clasico",
+    "ip": "127.0.0.1",
+    "port": 9601,
+    "protocol": "https",
+    "observed_at": "2026-12-05T16:27:33.183474Z",
+    "source": {
+      "kind": "synthetic",
+      "label": "Escenario educativo inventado; no se inició un servidor"
+    },
+    "observations": {
+      "tls_version": "TLSv1.3",
+      "certificate_public_key_type": "RSA",
+      "certificate_public_key_bits": 2048
+    }
+  },
+  "events": [
+    {
+      "stage": "server_hello_final",
+      "id": 29,
+      "name": "X25519"
+    },
+    {
+      "stage": "certificate_verify",
+      "id": 2052,
+      "name": "rsa_pss_rsae_sha256"
+    }
+  ]
+}

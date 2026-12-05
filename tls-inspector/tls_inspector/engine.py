@@ -8,6 +8,7 @@ from pathlib import Path
 from .certificates import add_certificate, name_match, parse_certificate
 from .model import observe, report, unknown_crypto
 from .passive import read_json
+from .runtime import attach, inspection
 
 
 def validate_service(service):
@@ -20,9 +21,9 @@ def validate_service(service):
         raise ValueError("Solo se permite exactamente 127.0.0.1 o ::1.")
     if type(service["port"]) is not int or not 1 <= service["port"] <= 65535:
         raise ValueError("Puerto inválido.")
-    if service["protocol"] not in ("http", "https", "ssh", "ftp", "ftps"):
+    if service["protocol"] not in ("http", "https", "ssh", "ftp", "ftps", "smtp", "imap"):
         raise ValueError("Protocolo permitido: http, https, ssh, ftp o ftps explícito.")
-    if service["protocol"] in ("https", "ftps"):
+    if service["protocol"] in ("https", "ftps", "smtp", "imap"):
         name = service.get("expected_name", "")
         if not isinstance(name, str) or len(name) > 253 or not re.fullmatch(r"[A-Za-z0-9.:_-]+", name):
             raise ValueError("TLS requiere un nombre esperado válido para SNI y verificación.")
@@ -59,7 +60,7 @@ def load_service(config_path, service_id):
 def connect_loopback(service):
     # No getaddrinfo, proxy, DNS ni conexión basada en el nombre SNI.
     family = socket.AF_INET6 if service["ip"] == "::1" else socket.AF_INET
-    sock = socket.socket(family, socket.SOCK_STREAM)
+    sock = attach(socket.socket(family, socket.SOCK_STREAM))
     sock.settimeout(3)
     try:
         sock.connect((service["ip"], service["port"]))
@@ -69,13 +70,28 @@ def connect_loopback(service):
         raise
 
 
-def inspect(service):
+def inspect(service, runtime=None):
+    with inspection(runtime):
+        return _inspect(service)
+
+
+def tls_socket(context, raw, service):
+    sock = attach(context.wrap_socket(raw, server_hostname=service["expected_name"], do_handshake_on_connect=False))
+    try:
+        sock.do_handshake()
+        return sock
+    except BaseException:
+        sock.close()
+        raise
+
+
+def _inspect(service):
     validate_service(service)
     result = report("lab", dict(service, ca_file=None) if "ca_file" in service else dict(service),
                     {"kind": "lab", "label": "Conexión local iniciada por el usuario"})
     unknown_crypto(result)
     protocol = service["protocol"]
-    is_tls = protocol in ("https", "ftps")
+    is_tls = protocol in ("https", "ftps", "smtp", "imap")
     observe(result, "tls_present", None if is_tls else False,
             "no observado" if is_tls else "observado", "Protocolo sin TLS" if not is_tls else "Pendiente de saludo TLS")
     if is_tls:
@@ -97,8 +113,11 @@ def inspect(service):
             elif protocol in ("ftp", "ftps"):
                 from .protocols import inspect_ftp
                 inspect_ftp(raw, service, result, context)
+            elif protocol in ("smtp", "imap"):
+                from .protocols import inspect_mail
+                inspect_mail(raw, service, result, context)
             elif is_tls:
-                with context.wrap_socket(raw, server_hostname=service["expected_name"]) as secured:
+                with tls_socket(context, raw, service) as secured:
                     if record_tls(secured, service, result):
                         request_http(secured, service, result)
             else:

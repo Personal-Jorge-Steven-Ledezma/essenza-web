@@ -16,7 +16,7 @@
           "name": {"type": "string", "minLength": 1, "maxLength": 255},
           "ip": {"type": ["string", "null"], "maxLength": 45},
           "port": {"type": "integer", "minimum": 1, "maximum": 65535},
-          "protocol": {"enum": ["http", "https", "ssh", "ftp", "ftps"]},
+          "protocol": {"enum": ["http", "https", "ssh", "ftp", "ftps", "smtp", "imap"]},
           "observed_at": {"type": ["string", "null"], "format": "date-time"},
           "source": {
             "type": "object", "additionalProperties": false,

@@ -32,7 +32,7 @@
       "properties": {
         "schema_version": {"const": "1.7"},
         "id": {"type": "string", "format": "uuid"},
-        "mode": {"enum": ["passive", "lab", "local_certificate"]},
+        "mode": {"enum": ["passive", "lab", "local_certificate", "local_evidence"]},
         "created_at_utc": {"type": "string", "format": "date-time"},
         "observed_at_utc": {"type": ["string", "null"], "format": "date-time"},
         "source": {"$ref": "#/$defs/source"},

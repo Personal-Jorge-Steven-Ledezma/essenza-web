@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["record", "events"],
+  "properties": {
+    "record": {"type": "object"},
+    "events": {"type": "array", "maxItems": 20, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["stage", "id", "name"],
+      "properties": {
+        "stage": {"enum": ["client_hello_offered", "hello_retry_request", "server_hello_final", "certificate_verify"]},
+        "id": {"type": "integer", "minimum": 0, "maximum": 65535},
+        "name": {"type": "string", "maxLength": 100}
+      }
+    }}
+  }
+}

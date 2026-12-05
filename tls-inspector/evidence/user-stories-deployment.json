@@ -1,0 +1,20 @@
+{
+  "url": "http://127.0.0.1:8766/",
+  "version": "1.7.1",
+  "records": 54,
+  "pending": 54,
+  "about_ok": true,
+  "cbom_local_schema_valid": true,
+  "zip": {
+    "status": "integridad comprobada",
+    "files": 6,
+    "sessions": 1,
+    "authenticity": "no verificada",
+    "timestamp": "no validado"
+  },
+  "shutdown_button_present": true,
+  "lab_controls_present": true,
+  "guides_status_ok": true,
+  "visual_browser_qa": "pendiente; verificación HTTP real",
+  "third_party_targets_contacted": false
+}

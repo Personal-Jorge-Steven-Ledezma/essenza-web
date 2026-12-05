@@ -45,7 +45,7 @@ def inspect_ssh(sock, result):
 
 
 def inspect_ftp(sock, service, result, context):
-    from .engine import record_tls
+    from .engine import record_tls, tls_socket
     observe(result, "ftp_greeting")
     if service["protocol"] == "ftps":
         observe(result, "ftps_control_tls", False, "no observado", "Pendiente de AUTH TLS")
@@ -68,7 +68,7 @@ def inspect_ftp(sock, service, result, context):
                 raise ValueError("AUTH TLS no fue aceptado con código 234.")
             ftp.file.close()
             ftp.file = None
-            with context.wrap_socket(sock, server_hostname=service["expected_name"]) as secured:
+            with tls_socket(context, sock, service) as secured:
                 observe(result, "ftps_control_tls", True, "observado", "Saludo TLS del canal de control completado")
                 record_tls(secured, service, result)
             # No PBSZ, PROT, PASV, PORT, LIST, RETR, STOR, USER ni PASS.
@@ -98,3 +98,53 @@ def bounded_ftp_response(ftp):
         return ftp.getresp()
     finally:
         ftp.getline = original
+
+
+def inspect_mail(sock, service, result, context):
+    """Clientes estándar sobre el socket ya conectado; no LOGIN ni envío de correo."""
+    import smtplib
+    import imaplib
+    from .engine import tls_socket, record_tls
+    protocol = service["protocol"]
+    if protocol == "smtp":
+        client = smtplib.SMTP(timeout=3)
+        client.sock = sock
+        try:
+            code, greeting = client.getreply()
+            observe(result, "mail_greeting", greeting.decode("utf-8", "replace"), "anunciado", "Saludo SMTP")
+            if code != 220:
+                raise ValueError("SMTP requiere saludo 220.")
+            if client.ehlo("lab.test")[0] != 250 or not client.has_extn("starttls"):
+                raise ValueError("SMTP no anunció STARTTLS; no se continúa en claro.")
+            code, reply = client.docmd("STARTTLS")
+            if code != 220:
+                raise ValueError("SMTP rechazó STARTTLS.")
+            if client.file:
+                client.file.close()
+                client.file = None
+            with tls_socket(context, sock, service) as secured:
+                record_tls(secured, service, result)
+        except smtplib.SMTPException as exc:
+            raise ValueError(f"SMTP: {exc}") from exc
+        finally:
+            client.close()
+    else:
+        # IMAP4.open es el punto público de extensión; impide DNS y reconexiones.
+        class LocalIMAP(imaplib.IMAP4):
+            def open(self, host="", port=143, timeout=None):
+                self.host, self.port, self.sock = host, port, sock
+                self.file = sock.makefile("rb")
+        client = LocalIMAP(service["expected_name"], service["port"], timeout=3)
+        try:
+            observe(result, "mail_greeting", client.welcome.decode("utf-8", "replace"), "anunciado", "Saludo IMAP")
+            if "STARTTLS" not in client.capabilities:
+                raise ValueError("IMAP no anunció STARTTLS; no se continúa en claro.")
+            class TrackedContext:
+                def wrap_socket(self, raw, server_hostname=None):
+                    return tls_socket(context, raw, service)
+            client.starttls(ssl_context=TrackedContext())
+            record_tls(client.sock, service, result)
+        except imaplib.IMAP4.error as exc:
+            raise ValueError(f"IMAP: {exc}") from exc
+        finally:
+            client.shutdown()
